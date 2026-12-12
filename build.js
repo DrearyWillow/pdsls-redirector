@@ -51,8 +51,8 @@ for (const browser of ['chrome', 'firefox']) {
         }
       : { minimum_chrome_version: '157' }),
     commands: {
-      'pdsls-tab': command('Ctrl+Shift+1', 'Open with PDSls Redirector'),
-      'at-uri-copy': command('Ctrl+Shift+2', 'Copy an AT URI'),
+      'pdsls-tab': command('Ctrl+Shift+1', 'Redirect'),
+      'at-uri-copy': command('Ctrl+Shift+2', 'Copy AT-URI'),
     },
     options_ui: { page: 'options.html', open_in_tab: true },
   }

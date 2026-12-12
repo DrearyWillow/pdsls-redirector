@@ -8,8 +8,8 @@ async function configure() {
   const contexts: chrome.contextMenus.ContextType[] = ['page', 'link', 'selection']
   await api.contextMenus.removeAll()
   const menu = (id: string, title: string) => api.contextMenus.create({ id, title, contexts })
-  menu('PDSls', 'Open with PDSls Redirector')
-  menu('copyATUri', 'Copy AT URI')
+  menu('PDSls', 'Redirect')
+  menu('copyATUri', 'Copy AT-URI')
   api.contextMenus.create({ id: 'settings', title: 'Settings', contexts: ['action'] })
 }
 api.runtime.onInstalled.addListener(configure)

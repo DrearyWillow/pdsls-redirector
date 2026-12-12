@@ -4,11 +4,11 @@ A Chrome and Firefox extension that opens AT Protocol app pages in [PDSls](https
 
 ## Usage
 
-| Action      | How                                                    |
-| ----------- | ------------------------------------------------------ |
-| Redirect    | Toolbar button, right-click menu, or Ctrl+Shift+1      |
-| Copy AT URI | Right-click menu, or Ctrl+Shift+2                      |
-| Settings    | Right-click the toolbar button and choose **Settings** |
+| Action      | How                                                |
+| ----------- | -------------------------------------------------- |
+| Redirect    | Toolbar button, right-click menu, or Ctrl+Shift+1  |
+| Copy AT-URI | Right-click menu, or Ctrl+Shift+2                  |
+| Settings    | Right-click the toolbar button and choose Settings |
 
 See [routes.md](routes.md) for supported sites.
 
