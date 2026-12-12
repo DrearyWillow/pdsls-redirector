@@ -46,8 +46,12 @@ catsky.social | `/profile/:actor/post/:key` | app.bsky.feed.post
 clearsky.app | `/:actor` | –
 clearsky.app | `/:actor/history` | app.bsky.feed.post
 clearsky.app | `/:actor/blocking` | app.bsky.graph.block
-cope.works | `/profile/:actor` | –
 cope.works | `/profile/:actor/post/:key` | app.bsky.feed.post
+cope.works | `/profile/:actor/feed/:key` | app.bsky.feed.generator
+cope.works | `/profile/:actor/lists/:key` | app.bsky.graph.list
+cope.works | `/starter-pack/:actor/:key` | app.bsky.graph.starterpack
+cope.works | `/profile/:actor` | –
+cope.works | `/start/:actor/:key` | app.bsky.graph.starterpack
 deer.social | `/profile/:actor/post/:key` | app.bsky.feed.post
 deer.social | `/profile/:actor/feed/:key` | app.bsky.feed.generator
 deer.social | `/profile/:actor/lists/:key` | app.bsky.graph.list

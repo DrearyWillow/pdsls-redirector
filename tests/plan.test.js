@@ -98,6 +98,12 @@ test('collection-specific rules and inverse mappings', async () => {
   ])
     assert.deepEqual(await offline(home + '/at://' + alice + '/' + col), nav('https://' + page))
   assert.deepEqual(
+    await offline(home + '/' + ref, { options: { viewer: 'cope.works' } }),
+    nav('https://cope.works/profile/' + alice + '/post/test'),
+  )
+  assert.equal(settings({ viewer: 'cope.works' }).viewer, 'cope.works')
+  assert.equal(settings({ viewer: 'example.org' }).viewer, 'bsky.app')
+  assert.deepEqual(
     await offline(home + '/' + ref, { options: { viewer: 'parfait.social' } }),
     nav('https://parfait.social/' + alice + '/post/test'),
   )

@@ -1,3 +1,4 @@
+export const viewers = ['bsky.app', 'deer.social', 'cope.works', 'parfait.social']
 export const defaults = {
   openInNewTab: true,
   json: 'fallback',
@@ -9,7 +10,6 @@ export function settings(data: Record<string, unknown>): Settings {
   return {
     openInNewTab: typeof data.openInNewTab === 'boolean' ? data.openInNewTab : defaults.openInNewTab,
     json: json === 'always' || json === 'pdsls' ? json : defaults.json,
-    viewer:
-      data.viewer === 'parfait.social' || data.viewer === 'deer.social' ? data.viewer : defaults.viewer,
+    viewer: viewers.includes(data.viewer as string) ? (data.viewer as string) : defaults.viewer,
   }
 }

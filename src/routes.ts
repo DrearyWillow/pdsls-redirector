@@ -10,6 +10,7 @@ export const bluesky = [
   'tokimekibluesky.vercel.app',
   'akari.blue',
   'deer.social',
+  'cope.works',
   'zeppelin.social',
   'smol.life',
 ]
@@ -18,7 +19,6 @@ const clients = [
   'anisota.net',
   'blacksky.community',
   'catsky.social',
-  'cope.works',
   'impro.social',
   'lea.ac',
   'mu.social',

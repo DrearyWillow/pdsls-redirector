@@ -97,7 +97,7 @@ button:enabled:hover {
   border: 1px solid var(--line);
   background: var(--surface);
   box-shadow: 0 5px 14px #0002;
-  max-height: min(9rem, 42vh);
+  max-height: min(12rem, 60vh);
   overflow: auto;
 }
 .above {
