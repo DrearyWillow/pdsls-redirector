@@ -1,6 +1,7 @@
 {
   "name": "pdsls-redirector",
   "version": "2.0.1",
+  "description": "Opens AT Protocol app pages in PDSls, and PDSls records back in their apps.",
   "private": true,
   "type": "module",
   "engines": {
