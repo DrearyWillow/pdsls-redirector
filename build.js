@@ -37,14 +37,7 @@ for (const browser of ['chrome', 'firefox']) {
     description: 'Inspect AT Protocol links in PDSls, copy AT URIs, and open records in their apps.',
     icons,
     action: { default_icon: icons, default_title: 'PDSls Redirector' },
-    permissions: [
-      'activeTab',
-      'scripting',
-      'contextMenus',
-      'storage',
-      'clipboardWrite',
-      ...(ff ? ['bookmarks'] : []),
-    ],
+    permissions: ['activeTab', 'scripting', 'contextMenus', 'storage', 'clipboardWrite'],
     background: ff ? { scripts: ['background.js'] } : { service_worker: 'background.js' },
     ...(ff
       ? {

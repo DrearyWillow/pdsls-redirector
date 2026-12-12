@@ -1,6 +1,6 @@
 # PDSls Redirector
 
-Click the toolbar button to inspect an AT Protocol page in PDSls. Click it on a PDSls record to open the corresponding app. Right-click a link or select a complete URL or AT URI to inspect it without opening the page. Firefox also supports bookmarks.
+Click the toolbar button to inspect an AT Protocol page in PDSls. Click it on a PDSls record to open the corresponding app. Right-click a link or select a complete URL or AT URI to inspect it without opening the page.
 
 ## Try the builds
 
@@ -19,9 +19,11 @@ The builds target Chromium 157+ and Firefox 140+. Both use Manifest V3. The ZIPs
 
 Firefox also offers preferences in `about:addons` under Extensions → PDSls Redirector → ⋯. For keyboard shortcuts, use [Manage Extension Shortcuts](https://support.mozilla.org/en-US/kb/manage-extension-shortcuts-firefox) in Firefox or `chrome://extensions/shortcuts` in Chrome. Browser shortcuts take precedence over suggested keys.
 
-- **Open in a new tab** is on by default. Same-tab navigation stops if the initiating page changes. Firefox bookmark actions always open a new tab.
+- **Open in a new tab** is on by default. Same-tab navigation stops if the initiating page changes.
 - **Bluesky viewer** selects Bluesky, Deer or Parfait for reverse links.
 - **Open JSON** defaults to records with no matching viewer. Choose **From PDSls** to open JSON from any PDSls record or **Always** to go straight to the PDS API from either direction. Individual blobs open as files.
+
+**Save settings** becomes available when a value differs from the saved preferences. **Restore defaults** stages the defaults for review. Use **Save settings** to keep them.
 
 Copy resolves handles to verified DIDs. Unsupported web links open the PDSls homepage without forwarding the URL. Copy never substitutes a homepage, server or blob URL. A toolbar **!** means the action could not complete. Hover over it for the reason.
 
@@ -35,7 +37,7 @@ Copy resolves handles to verified DIDs. Unsupported web links open the PDSls hom
 
 ## Network and permissions
 
-Only user actions trigger page inspection or lookups. The extension reads the top frame through activeTab and scripting. Links, selections and bookmarks never use the referring page's tags. There are no persistent content scripts, analytics or hosted backend.
+Only user actions trigger page inspection or lookups. The extension reads the top frame through activeTab and scripting. Links and selections never use the referring page's tags. There are no persistent content scripts, analytics or hosted backend.
 
 Opening a direct route usually needs no extension fetch. PDSls receives the target, including the handle if one was supplied. Copy and JSON links can require Bluesky handle resolution, a PLC or did:web document and the account's PDS. Identity responses are cached in memory for one minute. The extension omits credentials and rejects redirects for its fetches. External tabs use normal browser navigation.
 
@@ -47,7 +49,6 @@ There are no required or optional host permissions. Public lookups use normal CO
 | `contextMenus` | Offer Open, Copy AT URI and toolbar Settings |
 | `storage` | Sync the three settings |
 | `clipboardWrite` | Copy after asynchronous resolution, using [direct worker writes in Chrome 157+](https://developer.chrome.com/docs/extensions/reference/api/offscreen) |
-| `bookmarks` (Firefox) | [Show actions on bookmarks](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/menus/ContextType) and read the selected bookmark URL |
 
 Firefox also declares browsing activity and website content under its [data consent system](https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/) because a lookup can transmit identifiers from URLs, selections and page metadata.
 
@@ -76,4 +77,4 @@ pair('grain.social', '/profile/:actor/gallery/:key', 'social.grain.gallery')
 
 Add a representative URL and expected result to [tests/plan.test.js](tests/plan.test.js). The suite also generates a match and a near miss per route. Keep unusual input parsing in [src/input.ts](src/input.ts), record-dependent viewers in [src/viewer.ts](src/viewer.ts) and external reads in [src/network.ts](src/network.ts) or [src/standard.ts](src/standard.ts). [planAction](src/plan.ts) returns one effect. Only the browser adapter performs it.
 
-Before distributing, try a real toolbar click, a link and a selection, a denied lookup, a tab change during resolution, a clipboard write and a Firefox bookmark in a disposable profile. Check permissions, listing metadata and Firefox data declarations against the final release.
+Before distributing, try a real toolbar click, a link and a selection, a denied lookup, a tab change during resolution, and a clipboard write in a disposable profile. Check permissions, listing metadata and Firefox data declarations against the final release.

@@ -3,10 +3,9 @@ import { declarations } from './page.ts'
 import { planAction, type Action } from './plan.ts'
 
 type Tab = chrome.tabs.Tab
-type Click = chrome.contextMenus.OnClickData & { bookmarkId?: string }
+type Click = chrome.contextMenus.OnClickData
 async function configure() {
   const contexts: chrome.contextMenus.ContextType[] = ['page', 'link', 'selection']
-  if (firefox) contexts.push('bookmark' as chrome.contextMenus.ContextType)
   await api.contextMenus.removeAll()
   const menu = (id: string, title: string) => api.contextMenus.create({ id, title, contexts })
   menu('PDSls', 'Open with PDSls Redirector')
@@ -25,9 +24,8 @@ function report(tabId: number | undefined, title: string) {
 async function run(action: Action, tab?: Tab, info?: Click) {
   const tabId = tab?.id
   try {
-    let input = info?.selectionText ?? info?.linkUrl ?? info?.pageUrl ?? tab?.url
-    const page = !info?.bookmarkId && !info?.selectionText && !info?.linkUrl
-    if (info?.bookmarkId) input = (await api.bookmarks.get(info.bookmarkId))[0]?.url
+    const input = info?.selectionText ?? info?.linkUrl ?? info?.pageUrl ?? tab?.url
+    const page = !info?.selectionText && !info?.linkUrl
     if (!input) return report(tabId, 'No URL available')
     const s = await load()
     let tags: string[] = [],
@@ -47,7 +45,7 @@ async function run(action: Action, tab?: Tab, info?: Click) {
     if (effect.kind === 'none') return report(tabId, effect.reason)
     if (effect.kind === 'copy') {
       await navigator.clipboard.writeText(effect.text)
-    } else if (s.openInNewTab || tabId === undefined || info?.bookmarkId) {
+    } else if (s.openInNewTab || tabId === undefined) {
       await api.tabs.create({ url: effect.url })
     } else {
       const current = await api.tabs.get(tabId)

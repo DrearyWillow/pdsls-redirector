@@ -1,7 +1,9 @@
 :root {
   color-scheme: light dark;
   --accent: light-dark(#1555a1, #a7ceff);
-  --line: light-dark(#d9dee6, #394353);
+  --line: light-dark(#cbd3e0, #394353);
+  --surface: light-dark(white, #1c2330);
+  --hover: light-dark(#e3efff, #2b3c54);
   font:
     16px/1.5 system-ui,
     sans-serif;
@@ -9,66 +11,161 @@
   color: light-dark(#202637, #ecf2fa);
   accent-color: var(--accent);
 }
+body {
+  font: inherit;
+}
 main {
-  max-width: 640px;
+  max-width: 37rem;
   margin: 3rem auto;
   padding: 0 1rem;
 }
-header,
-label,
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 1.25rem;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr minmax(17rem, 54%);
+  align-items: center;
+  border-top: 1px solid var(--line);
+  gap: 0.5rem;
+  min-height: 2.4rem;
+  padding: 0.9rem 0;
+}
+input {
+  margin: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  cursor: pointer;
+}
+button {
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.8rem;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:enabled:hover {
+  border-color: var(--accent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.picker {
+  position: relative;
+}
+[role='combobox'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  text-align: left;
+  width: 100%;
+}
+[role='combobox']::after {
+  content: '';
+  width: 0.42rem;
+  height: 0.42rem;
+  flex: none;
+  margin: 0 0.2rem 0.2rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+[aria-expanded='true']::after {
+  transform: rotate(225deg);
+  margin-block: 0.2rem 0;
+}
+[role='listbox'] {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  top: calc(100% + 4px);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 5px 14px #0002;
+  max-height: min(9rem, 42vh);
+  overflow: auto;
+}
+.above {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+[role='option'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+}
+[role='option'].active {
+  background: var(--hover);
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+}
+[aria-selected='true'] {
+  color: var(--accent);
+}
+[aria-selected='true']::after {
+  content: '';
+  width: 0.32rem;
+  height: 0.65rem;
+  flex: none;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-right: 0.25rem;
+}
 footer {
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
 }
-h1 {
-  font-size: 1.5rem;
-}
-h2 {
-  font-size: 1.1rem;
-  margin: 0 0 1rem;
-}
-section {
-  background: light-dark(white, #1c2330);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 1.3rem;
-  margin: 1rem 0;
-}
-label {
-  margin: 0.7rem 0;
-}
-input,
-select,
-button {
-  border-radius: 6px;
-  border: 1px solid var(--line);
-  padding: 0.4rem 0.6rem;
-  font: inherit;
-  background: transparent;
-  color: inherit;
-}
-input[type='checkbox'] {
-  margin: 0;
-  width: 1.1rem;
-  height: 1.1rem;
-}
-button {
-  cursor: pointer;
-  color: var(--accent);
+footer button {
   font-weight: 600;
+  font-size: 0.94rem;
 }
-button:hover {
-  border-color: var(--accent);
-}
-footer button:first-child {
+[type='submit']:enabled {
   background: var(--accent);
   color: light-dark(white, #141822);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
 }
 output {
   color: var(--accent);
 }
 p {
-  font-size: 0.92rem;
+  color: light-dark(#4a596c, #b6c3d6);
+  font-size: 0.9rem;
+  margin-top: 1.5rem;
+}
+strong {
+  font-weight: 500;
+  color: light-dark(#202637, #ecf2fa);
+}
+@media (max-width: 34rem) {
+  main {
+    margin: 1.5rem auto;
+  }
+  div.row {
+    grid-template-columns: 1fr;
+  }
+  label.row {
+    grid-template-columns: 1fr auto;
+  }
 }

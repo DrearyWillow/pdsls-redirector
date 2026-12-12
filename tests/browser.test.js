@@ -23,7 +23,6 @@ function boot(browser) {
   const data = {}
   const api = {
     action: { onClicked: event(), setTitle: (x) => titles.push(x.title), setBadgeText() {} },
-    bookmarks: { get: async () => [{ url }] },
     commands: { onCommand: event() },
     contextMenus: {
       onClicked: event(),
@@ -74,6 +73,7 @@ for (const browser of ['chrome', 'firefox']) {
   test(browser + ' only requests permissions used by the available actions', () => {
     const manifest = JSON.parse(readFileSync('dist/' + browser + '/manifest.json', 'utf8'))
     assert.equal(manifest.manifest_version, 3)
+    assert.equal(manifest.optional_permissions, undefined)
     assert.equal(manifest.host_permissions, undefined)
     assert.equal(manifest.optional_host_permissions, undefined)
     assert.deepEqual(manifest.permissions, [
@@ -82,7 +82,6 @@ for (const browser of ['chrome', 'firefox']) {
       'contextMenus',
       'storage',
       'clipboardWrite',
-      ...(browser === 'firefox' ? ['bookmarks'] : []),
     ])
     assert.equal(manifest.options_ui.page, 'options.html')
   })
@@ -91,7 +90,7 @@ for (const browser of ['chrome', 'firefox']) {
     api.runtime.onInstalled.fire()
     await tick()
     assert.equal(menus.length, 3)
-    assert.equal(menus[0].contexts.includes('bookmark'), browser === 'firefox')
+    assert.equal(menus[0].contexts.includes('bookmark'), false)
     await click('PDSls')
     assert.deepEqual(effects.splice(0), ['https://pdsls.dev/' + ref])
     await click('copyATUri')
@@ -101,10 +100,6 @@ for (const browser of ['chrome', 'firefox']) {
     assert.deepEqual(effects.splice(0), ['settings'])
     await click('copyATUri', { selectionText: ' at://' + bob + ' ', linkUrl: url })
     assert.deepEqual(effects.splice(0), ['at://' + bob])
-    if (browser === 'firefox') {
-      await click('copyATUri', { bookmarkId: 'abc' })
-      assert.deepEqual(effects.splice(0), [ref])
-    }
     assert.deepEqual(injections, [])
     await click('Jetstream')
     assert.deepEqual(effects, [])
