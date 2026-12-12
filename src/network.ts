@@ -131,8 +131,9 @@ export function lookups(request: typeof fetch = fetch) {
       const data = await get(base + (cursor ? '&cursor=' + encodeURIComponent(cursor) : ''))
       if (!Array.isArray(data.records)) throw new Problem('Invalid collection')
       for (const row of data.records) {
-        if (!row.value || !match(row.value)) continue
-        const ref = record(row.uri, collection)
+        const value = field(row, 'value')
+        if (!value || typeof value !== 'object' || !match(value as Fields)) continue
+        const ref = record(field(row, 'uri'), collection)
         if (ref.actor !== id || result) throw new Problem('Ambiguous record')
         result = ref
       }

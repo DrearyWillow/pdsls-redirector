@@ -1,7 +1,7 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { planAction } from '../src/plan.ts'
-import { routes, post } from '../src/routes.ts'
+import { routes, reversible, post } from '../src/routes.ts'
 import { settings } from '../src/settings.ts'
 import { declarations } from '../src/page.ts'
 import { alice, bob, base, fixture } from './network.js'
@@ -43,6 +43,34 @@ for (const [host, rules] of routes)
       )
     })
   }
+for (const { host, path, collection } of reversible())
+  test('round trip ' + host + path, async () => {
+    const page = 'https://' + host + path.replace(/:actor|:did/, alice).replace(':key', 'test')
+    // teal.fm otherwise checks the network for an older record type.
+    const tags = host === 'teal.fm' ? ['at://' + alice + '/' + collection + '/test'] : []
+    const pds = await offline(page, { tags })
+    assert.equal(pds.kind, 'navigate')
+    assert.deepEqual(await offline(pds.url), nav(page))
+  })
+test('API URLs open the matching PDSls page', async () => {
+  const xrpc = base + '/xrpc/'
+  for (const [query, target] of [
+    ['com.atproto.repo.getRecord?repo=' + alice + '&collection=' + post + '&rkey=test', ref],
+    ['com.atproto.repo.listRecords?repo=' + alice + '&collection=' + post, 'at://' + alice + '/' + post],
+    ['com.atproto.repo.describeRepo?repo=' + alice, 'at://' + alice],
+    ['app.bsky.actor.getProfile?actor=' + alice, 'at://' + alice],
+    ['app.bsky.feed.getPostThread?uri=' + encodeURIComponent(ref), ref],
+    ['com.atproto.sync.listBlobs?did=' + alice, 'at://' + alice + '/blobs'],
+    ['com.atproto.sync.listRepos', 'pds.example.org'],
+  ])
+    assert.deepEqual(await offline(xrpc + query), nav(home + '/' + target), query)
+  const cid = 'bafkrei' + 'a'.repeat(52)
+  assert.deepEqual(
+    await offline(xrpc + 'com.atproto.sync.getBlob?did=' + alice + '&cid=' + cid),
+    nav(home + '/at://' + alice + '/blob/' + cid),
+  )
+  assert.equal((await offline(xrpc + 'com.example.unknown')).url, home)
+})
 test('collection-specific rules and inverse mappings', async () => {
   for (const [url, col] of [
     ['sprk.so/post/' + alice, 'so.sprk.feed.post'],
@@ -229,6 +257,8 @@ test('bounded scans reject duplicate titles and repeated cursors', async () => {
   const input = 'https://whtwnd.com/' + alice + '/entries/Title',
     prefix = 'at://' + alice + '/com.whtwnd.blog.entry'
   const row = { uri: prefix + '/key', value: { title: 'Title' } }
+  const skips = fixture({ pages: { [prefix]: { records: [null, { uri: prefix + '/x' }, row] } } })
+  assert.deepEqual(await planAction({ input }, skips.request), nav(home + '/' + prefix + '/key'))
   for (const second of [{ records: [row] }, { records: [], cursor: 'x' }]) {
     const mock = fixture({
       pages: { [prefix]: { records: [row], cursor: 'x' }, [prefix + 'x']: second },

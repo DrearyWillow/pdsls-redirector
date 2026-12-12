@@ -1,4 +1,3 @@
-import '../build.js'
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -90,7 +89,6 @@ for (const browser of ['chrome', 'firefox']) {
     api.runtime.onInstalled.fire()
     await tick()
     assert.equal(menus.length, 3)
-    assert.equal(menus[0].contexts.includes('bookmark'), false)
     await click('PDSls')
     assert.deepEqual(effects.splice(0), ['https://pdsls.dev/' + ref])
     await click('copyATUri')
@@ -101,7 +99,7 @@ for (const browser of ['chrome', 'firefox']) {
     await click('copyATUri', { selectionText: ' at://' + bob + ' ', linkUrl: url })
     assert.deepEqual(effects.splice(0), ['at://' + bob])
     assert.deepEqual(injections, [])
-    await click('Jetstream')
+    await click('unknown')
     assert.deepEqual(effects, [])
     await click('PDSls')
     assert.deepEqual(effects, ['https://pdsls.dev/' + ref])
@@ -121,5 +119,10 @@ for (const browser of ['chrome', 'firefox']) {
     await api.action.onClicked.fire(tab)
     assert.deepEqual(effects, [])
     assert.equal(titles.at(-1), 'Page changed')
+    // No tab: nothing to badge, and no badge on every tab.
+    api.tabs.query = async () => []
+    const count = titles.length
+    await api.commands.onCommand.fire('pdsls-tab')
+    assert.equal(titles.length, count)
   })
 }

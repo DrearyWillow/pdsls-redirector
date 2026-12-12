@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "bun run --bun tsc && bun build.js",
-    "test": "bun run --bun tsc && bun test",
+    "test": "bun run build && bun test",
     "package": "bun run test && bun build.js --zip",
     "live": "bun tests/live.js"
   },

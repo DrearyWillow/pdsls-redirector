@@ -172,6 +172,7 @@ export function match(host: string, parts: string[]) {
     return at(actor, rule.collection, rule.fixedKey ?? parts[pattern.indexOf(':key')])
   }
 }
+export const reversible = () => [...inverse.values(), ...listings.values()]
 export function directViewer(t: At, viewer: string) {
   if (t.kind === 'repo') return
   const rule = (t.key ? inverse : listings).get(t.collection)

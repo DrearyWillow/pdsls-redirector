@@ -15,7 +15,9 @@ async function configure() {
 api.runtime.onInstalled.addListener(configure)
 if (firefox) api.runtime.onStartup.addListener(configure)
 
+// Without a tab, a badge would apply to every tab and stay there.
 function report(tabId: number | undefined, title: string) {
+  if (tabId === undefined) return Promise.resolve()
   return Promise.allSettled([
     api.action.setBadgeText({ tabId, text: title ? '!' : '' }),
     api.action.setTitle({ tabId, title: title || 'PDSls Redirector' }),

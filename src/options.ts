@@ -1,4 +1,4 @@
-import { api, firefox, load } from './browser.ts'
+import { api, firefox, firefoxApi, load } from './browser.ts'
 import { defaults, type Settings } from './settings.ts'
 
 const form = document.querySelector<HTMLFormElement>('#prefs')!
@@ -10,10 +10,9 @@ const newTab = form.querySelector<HTMLInputElement>('[name=openInNewTab]')!
 document.getElementById(firefox ? 'firefox' : 'chrome')!.hidden = false
 
 // Extension pages cannot navigate to about: or chrome: URLs through a plain link.
-declare const browser: { commands: { openShortcutSettings(): Promise<void> } }
 document.querySelector<HTMLAnchorElement>('#addons')!.onclick = (event) => {
   event.preventDefault()
-  void browser.commands.openShortcutSettings()
+  void firefoxApi?.commands.openShortcutSettings()
 }
 document.querySelector<HTMLAnchorElement>('#shortcuts')!.onclick = (event) => {
   event.preventDefault()
