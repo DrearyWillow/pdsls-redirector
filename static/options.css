@@ -1,0 +1,83 @@
+:root {
+  color-scheme: light dark;
+  --accent: light-dark(#1555a1, #a7ceff);
+  --line: light-dark(#d9dee6, #394353);
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  background: light-dark(#f5f7fa, #141822);
+  color: light-dark(#202637, #ecf2fa);
+  accent-color: var(--accent);
+}
+main {
+  max-width: 640px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+header,
+label,
+footer,
+.counts,
+#hosts,
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+h1 {
+  font-size: 1.5rem;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 0 0 1rem;
+}
+section {
+  background: light-dark(white, #1c2330);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.3rem;
+  margin: 1rem 0;
+}
+label {
+  margin: 0.7rem 0;
+}
+input,
+select,
+button {
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  background: transparent;
+  color: inherit;
+}
+input[type='checkbox'] {
+  margin: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+input[type='number'] {
+  width: 5rem;
+}
+button {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+button:hover {
+  border-color: var(--accent);
+}
+footer button:first-child {
+  background: var(--accent);
+  color: light-dark(white, #141822);
+}
+output {
+  color: var(--accent);
+}
+p {
+  font-size: 0.92rem;
+}
+li {
+  margin: 0.5rem 0;
+}

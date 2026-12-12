@@ -1,4 +1,25 @@
 {
-    "type": "module"
+  "name": "pdsls-redirector",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc && node build.js",
+    "test": "npm run build && node --test --test-isolation=none tests/*.test.js",
+    "package": "npm test && node build.js --zip",
+    "live": "node tests/live.js"
+  },
+  "dependencies": {
+    "@atproto/syntax": "0.5.4",
+    "htmlparser2": "10.0.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.0.287",
+    "esbuild": "0.25.12",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3"
+  }
 }
-  

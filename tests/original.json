@@ -1,0 +1,702 @@
+[
+  {
+    "url": "https://aglais.pages.dev/did:plc:hx53snho72xoj7zqt5uice4u/moderation-lists/3ldc5ohwfsu2n",
+    "returned": "at://did:plc:hx53snho72xoj7zqt5uice4u/app.bsky.graph.list/3ldc5ohwfsu2n",
+    "output": "https://pdsls.dev/at://did:plc:hx53snho72xoj7zqt5uice4u/app.bsky.graph.list/3ldc5ohwfsu2n"
+  },
+  {
+    "url": "https://aglais.pages.dev/did:plc:by3jhwdqgbtrcc7q4tkkv3cf/3lj2cbts4522j",
+    "returned": "at://did:plc:by3jhwdqgbtrcc7q4tkkv3cf/app.bsky.feed.post/3lj2cbts4522j",
+    "output": "https://pdsls.dev/at://did:plc:by3jhwdqgbtrcc7q4tkkv3cf/app.bsky.feed.post/3lj2cbts4522j"
+  },
+  {
+    "url": "https://anartia.kelinci.net/did:plc:wqi7ali44r4msvx4smrwevf6/3lm3cmnlfcc2a#main",
+    "output": "https://pdsls.dev/at://did:plc:wqi7ali44r4msvx4smrwevf6/app.bsky.feed.post/3lm3cmnlfcc2a"
+  },
+  {
+    "url": "https://anartia.kelinci.net/did:plc:v4gep2wp3i6uhwfzxjov4wnv/media",
+    "output": "https://pdsls.dev/at://did:plc:v4gep2wp3i6uhwfzxjov4wnv"
+  },
+  {
+    "url": "https://anartia.kelinci.net/did:plc:fyk5upov4dznnhaqqato7jvr/packs/3lehxiwnhuq2k",
+    "output": "https://pdsls.dev/at://did:plc:fyk5upov4dznnhaqqato7jvr/app.bsky.graph.starterpack/3lehxiwnhuq2k"
+  },
+  {
+    "url": "https://anartia.kelinci.net/did:plc:h6as5sk7tfqvvnqvfrlnnwqn/lists/3jwshrf3fe52o/members",
+    "output": "https://pdsls.dev/at://did:plc:h6as5sk7tfqvvnqvfrlnnwqn/app.bsky.graph.list/3jwshrf3fe52o"
+  },
+  {
+    "url": "https://anartia.kelinci.net/did:plc:oaljkuxegjzn57ukh4ey3av4/feeds/aaakfz4vtxdtk",
+    "output": "https://pdsls.dev/at://did:plc:oaljkuxegjzn57ukh4ey3av4/app.bsky.feed.generator/aaakfz4vtxdtk"
+  },
+  {
+    "url": "https://atproto-browser.vercel.app/at/did:plc:2xau7wbgdq4phuou2ypwuen7/app.bsky.feed.like/3kyutnrmg3s2r",
+    "returned": "at://did:plc:2xau7wbgdq4phuou2ypwuen7/app.bsky.feed.like/3kyutnrmg3s2r",
+    "output": "https://pdsls.dev/at://did:plc:2xau7wbgdq4phuou2ypwuen7/app.bsky.feed.like/3kyutnrmg3s2r"
+  },
+  {
+    "url": "https://atproto-browser.vercel.app/at/did:plc:hx53snho72xoj7zqt5uice4u/app.bsky.actor.profile/self",
+    "returned": "at://did:plc:hx53snho72xoj7zqt5uice4u/app.bsky.actor.profile/self",
+    "output": "https://pdsls.dev/at://did:plc:hx53snho72xoj7zqt5uice4u/app.bsky.actor.profile/self"
+  },
+  {
+    "url": "https://atprofile.com/atprofile.com",
+    "returned": "at://did:plc:jkjaihp54h2aholmwipud5hv/com.atprofile.beta.profile/self",
+    "output": "https://pdsls.dev/at://atprofile.com/com.atprofile.beta.profile/self"
+  },
+  {
+    "url": "https://atproto.camp/did:plc:5ugrbulluc7sqlj6owblmvcf/3ljzflfou5224",
+    "returned": "at://did:plc:5ugrbulluc7sqlj6owblmvcf/blue.badge.collection/3ljzflfou5224",
+    "output": "https://pdsls.dev/at://did:plc:5ugrbulluc7sqlj6owblmvcf/blue.badge.collection/3ljzflfou5224"
+  },
+  {
+    "url": "https://atp.tools/at:/ngerakines.me/blue.badge.collection",
+    "returned": "at://did:plc:cbkjy5n7bk3ax2wplmtjofq2/blue.badge.collection",
+    "output": "https://pdsls.dev/at://ngerakines.me/blue.badge.collection"
+  },
+  {
+    "url": "https://badge.blue/verify?uri=at%3A%2F%2Fdid%3Aplc%3Acbkjy5n7bk3ax2wplmtjofq2%2Fblue.badge.collection%2F3l2npthykb226",
+    "output": "https://pdsls.dev/at://did:plc:cbkjy5n7bk3ax2wplmtjofq2/blue.badge.collection/3l2npthykb226"
+  },
+  {
+    "url": "https://bsky.app/profile/danabra.mov",
+    "output": "https://pdsls.dev/at://danabra.mov"
+  },
+  {
+    "url": "https://bsky.app/profile/pfrazee.com/post/3l6isaepchr2a",
+    "output": "https://pdsls.dev/at://pfrazee.com/app.bsky.feed.post/3l6isaepchr2a"
+  },
+  {
+    "url": "https://main.bsky.dev/profile/samuel.bsky.team/feed/aaaatt5lbsrbq",
+    "output": "https://pdsls.dev/at://samuel.bsky.team/app.bsky.feed.generator/aaaatt5lbsrbq"
+  },
+  {
+    "url": "https://deer.social/starter-pack/samuel.bsky.team/3kztso5fnic24",
+    "output": "https://pdsls.dev/at://samuel.bsky.team/app.bsky.graph.starterpack/3kztso5fnic24"
+  },
+  {
+    "url": "https://bsky.app/profile/did:plc:hx53snho72xoj7zqt5uice4u/post/3lbpz2lyeic2g/liked-by",
+    "output": "https://pdsls.dev/at://did:plc:hx53snho72xoj7zqt5uice4u/app.bsky.feed.post/3lbpz2lyeic2g"
+  },
+  {
+    "url": "https://langit.pages.dev/u/did:plc:hx53snho72xoj7zqt5uice4u/profile/did:plc:p2cp5gopk7mgjegy6wadk3ep/feed/aaaatt5lbsrbq",
+    "output": "https://pdsls.dev/at://did:plc:p2cp5gopk7mgjegy6wadk3ep/app.bsky.feed.generator/aaaatt5lbsrbq"
+  },
+  {
+    "url": "https://tokimekibluesky.vercel.app/profile/samuel.bsky.team/lists/3kk2cqjppea2v",
+    "output": "https://pdsls.dev/at://samuel.bsky.team/app.bsky.graph.list/3kk2cqjppea2v"
+  },
+  {
+    "url": "https://blueviewer.pages.dev/view?actor=soap.kawaii.social&rkey=3l5slo3bria2o",
+    "output": "https://pdsls.dev/at://soap.kawaii.social/app.bsky.feed.post/3l5slo3bria2o"
+  },
+  {
+    "url": "https://bookhive.buzz/profile/mrjonathanallan.bsky.social",
+    "output": "https://pdsls.dev/at://mrjonathanallan.bsky.social/buzz.bookhive.book"
+  },
+  {
+    "url": "https://cdn.bsky.app/img/avatar/plain/did:plc:hx53snho72xoj7zqt5uice4u/bafkreiblp6bxadz42kevdcqcq3qofzxnoej5nhmwdqwcgjdg26ir2offdi@jpeg",
+    "output": "https://pdsls.dev/at://did:plc:hx53snho72xoj7zqt5uice4u/blob/bafkreiblp6bxadz42kevdcqcq3qofzxnoej5nhmwdqwcgjdg26ir2offdi"
+  },
+  {
+    "url": "https://video.bsky.app/watch/did%3Aplc%3Ahx53snho72xoj7zqt5uice4u/bafkreicf5nvgomy2kh3f6da7fcwghwrecm6ljcp4najy6vy5hvdn7tvec4/thumbnail.jpg",
+    "output": "https://pdsls.dev/at://did:plc:hx53snho72xoj7zqt5uice4u/blob/bafkreicf5nvgomy2kh3f6da7fcwghwrecm6ljcp4najy6vy5hvdn7tvec4"
+  },
+  {
+    "url": "https://clearsky.app/souris.moe/blocking",
+    "output": "https://pdsls.dev/at://souris.moe/app.bsky.graph.block"
+  },
+  {
+    "url": "https://clearsky.app/souris.moe/history",
+    "output": "https://pdsls.dev/at://souris.moe/app.bsky.feed.post"
+  },
+  {
+    "url": "https://flushes.app/profile/aliceweb.xyz",
+    "output": "https://pdsls.dev/at://aliceweb.xyz"
+  },
+  {
+    "url": "https://frontpage.fyi/post/did:plc:iwpxnj7rzdynjkkr7rxaa5is/3lcb56fba6d2k",
+    "output": "https://pdsls.dev/at://did:plc:iwpxnj7rzdynjkkr7rxaa5is/fyi.unravel.frontpage.post/3lcb56fba6d2k"
+  },
+  {
+    "url": "https://frontpage.fyi/post/did:plc:ngokl2gnmpbvuvrfckja3g7p/3l7tegzuuim2x/fei.chicory.blue/3l7tusoznm22n",
+    "output": "https://pdsls.dev/at://fei.chicory.blue/fyi.unravel.frontpage.comment/3l7tusoznm22n"
+  },
+  {
+    "url": "https://grayhaze.live/@hugeblank.dev",
+    "returned": "at://did:web:hugeblank.dev/live.grayhaze.actor.channel/self",
+    "output": "https://pdsls.dev/at://hugeblank.dev/live.grayhaze.actor.channel/self"
+  },
+  {
+    "url": "https://grayhaze.live/@hugeblank.dev/3ldwn4eeerc2m",
+    "returned": "at://did:web:hugeblank.dev/live.grayhaze.content.stream/3ldwn4eeerc2m",
+    "output": "https://pdsls.dev/at://hugeblank.dev/live.grayhaze.content.stream/3ldwn4eeerc2m"
+  },
+  {
+    "url": "https://internect.info/did/did:plc:znmktqkgqhm2twxcbqiszvx4",
+    "output": "https://pdsls.dev/at://did:plc:znmktqkgqhm2twxcbqiszvx4"
+  },
+  {
+    "url": "https://klearsky.pages.dev/#/home/list-feeds?list=at://did:plc:hx53snho72xoj7zqt5uice4u/app.bsky.graph.list/3kivqnnhzcr27",
+    "output": "https://pdsls.dev/at://did:plc:hx53snho72xoj7zqt5uice4u/app.bsky.graph.list/3kivqnnhzcr27"
+  },
+  {
+    "url": "https://klearsky.pages.dev/#/profile/?account=did:plc:royd35ewfe6x2lsa66fhr5xp",
+    "output": "https://pdsls.dev/at://did:plc:royd35ewfe6x2lsa66fhr5xp"
+  },
+  {
+    "url": "https://klearsky.pages.dev/#/post?uri=at%3A%2F%2Fdid:plc:royd35ewfe6x2lsa66fhr5xp/app.bsky.feed.post/3lb6ngrfaoc2q",
+    "output": "https://pdsls.dev/at://did:plc:royd35ewfe6x2lsa66fhr5xp/app.bsky.feed.post/3lb6ngrfaoc2q"
+  },
+  {
+    "url": "https://klearsky.pages.dev/#/profile/list?account=popmox.net",
+    "output": "https://pdsls.dev/at://popmox.net/app.bsky.graph.list"
+  },
+  {
+    "url": "https://klearsky.pages.dev/#/profile/feed-generators?account=did:plc:p2cp5gopk7mgjegy6wadk3ep",
+    "output": "https://pdsls.dev/at://did:plc:p2cp5gopk7mgjegy6wadk3ep/app.bsky.feed.generator"
+  },
+  {
+    "url": "https://klearsky.pages.dev/#/home/starter-pack?uri=at://did:plc:p2cp5gopk7mgjegy6wadk3ep/app.bsky.graph.starterpack/3kztso5fnic24",
+    "output": "https://pdsls.dev/at://did:plc:p2cp5gopk7mgjegy6wadk3ep/app.bsky.graph.starterpack/3kztso5fnic24"
+  },
+  {
+    "url": "https://klearsky.pages.dev/#/home/feeds?feed=at://did:plc:p2cp5gopk7mgjegy6wadk3ep/app.bsky.feed.generator/aaaatt5lbsrbq&displayName=Numbers+station",
+    "output": "https://pdsls.dev/at://did:plc:p2cp5gopk7mgjegy6wadk3ep/app.bsky.feed.generator/aaaatt5lbsrbq"
+  },
+  {
+    "url": "https://linkat.blue/yukouduki.bsky.social",
+    "output": "https://pdsls.dev/at://yukouduki.bsky.social/blue.linkat.board/self"
+  },
+  {
+    "url": "https://myb.zeu.dev/p/aoc.bsky.social/3lkep3jemoc2c#selected_post",
+    "output": "https://pdsls.dev/at://aoc.bsky.social/app.bsky.feed.post/3lkep3jemoc2c"
+  },
+  {
+    "url": "https://myb.zeu.dev/p/aoc.bsky.social",
+    "output": "https://pdsls.dev/at://aoc.bsky.social"
+  },
+  {
+    "url": "https://myb.zeu.dev/?iss=https%3A%2F%2Fbsky.social&state=irWF0wPDsfUb-eHIVBw0qg&code=cod-f41b1cbf3aa4623e72fea7ee9381dc5c8f26571b2f76c51b1de16ebe56cad447state=test&state=irWF0wPDsfUb-eHIVBw0qg&code=cod-f41b1cbf3aa4623e72fea7ee9381dc5c8f26571b2f76c51b1de16ebe56cad447code=test",
+    "output": "https://pdsls.dev"
+  },
+  {
+    "url": "https://myb.zeu.dev/p/paizuri.moe/stats",
+    "output": "https://pdsls.dev/at://paizuri.moe"
+  },
+  {
+    "url": "https://useouranos.app/dashboard/user/bitchy.mom/post/3lcbdn5fegs2n",
+    "output": "https://pdsls.dev/at://bitchy.mom/app.bsky.feed.post/3lcbdn5fegs2n"
+  },
+  {
+    "url": "https://useouranos.app/dashboard/feeds/oio4hkxaop4ao4wz2pp3f4cr?uri=at%3A%2F%2Fdid%3Aplc%3Aoio4hkxaop4ao4wz2pp3f4cr%2Fapp.bsky.feed.generator%2Flinux",
+    "output": "https://pdsls.dev/at://did:plc:oio4hkxaop4ao4wz2pp3f4cr/app.bsky.feed.generator/linux"
+  },
+  {
+    "url": "https://useouranos.app/dashboard/user/bitchy.mom/post/3lcbdn5fegs2n",
+    "settings": {
+      "getPostThread": true
+    },
+    "output": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at://did:web:witchy.mom/app.bsky.feed.post/3lcbdn5fegs2n&depth=0&parentHeight=0"
+  },
+  {
+    "url": "https://pastesphere.link/user/dreary.dev/snippet/3liv2xijzm22b",
+    "output": "https://pdsls.dev/at://dreary.dev/link.pastesphere.snippet/3liv2xijzm22b"
+  },
+  {
+    "url": "https://hollowfoot.us-west.host.bsky.network/",
+    "output": "https://pdsls.dev/hollowfoot.us-west.host.bsky.network",
+    "settings": {
+      "pdsFallback": true
+    }
+  },
+  {
+    "url": "https://pds.dev.retr0.id/",
+    "output": "https://pdsls.dev/pds.dev.retr0.id",
+    "settings": {
+      "pdsFallback": true
+    }
+  },
+  {
+    "url": "https://pdsls.dev/at://did:plc:ia76kvnndjutgedggx2ibrem",
+    "settings": {
+      "pdslsOpensApi": true
+    },
+    "output": "https://porcini.us-east.host.bsky.network/xrpc/com.atproto.repo.describeRepo?repo=did:plc:ia76kvnndjutgedggx2ibrem"
+  },
+  {
+    "url": "https://pdsls.dev/at://did:plc:ia76kvnndjutgedggx2ibrem/app.bsky.feed.post",
+    "output": "https://bsky.app/profile/did:plc:ia76kvnndjutgedggx2ibrem"
+  },
+  {
+    "url": "https://pdsls.dev/at://did:plc:ia76kvnndjutgedggx2ibrem/sh.tangled.repo/3lk3eqnvxjv22",
+    "output": "https://tangled.sh/did:plc:ia76kvnndjutgedggx2ibrem/atcute"
+  },
+  {
+    "url": "https://pdsls.dev/at://did:plc:ia76kvnndjutgedggx2ibrem/com.whtwnd.blog.entry/3lhgp74vrri2c",
+    "output": "https://whtwnd.com/did:plc:ia76kvnndjutgedggx2ibrem/3lhgp74vrri2c"
+  },
+  {
+    "url": "https://pinboards.jeroba.xyz/profile/did:plc:hx53snho72xoj7zqt5uice4u/board/3linhxrqxtn2s",
+    "output": "https://pdsls.dev/at://did:plc:hx53snho72xoj7zqt5uice4u/xyz.jeroba.tags.tag/3linhxrqxtn2s"
+  },
+  {
+    "url": "https://pinksea.art/did:plc:bj3xr7ytf2mpglcsvcst7ogt/oekaki/3lbaugujgac2n",
+    "output": "https://pdsls.dev/at://did:plc:bj3xr7ytf2mpglcsvcst7ogt/com.shinolabs.pinksea.oekaki/3lbaugujgac2n"
+  },
+  {
+    "url": "https://pinksea.art/did:plc:y33bag2x6rndakrseukqrtf3/oekaki/3lcfr7x37ckcj#did:plc:y33bag2x6rndakrseukqrtf3-3ldidgfrgak67",
+    "output": "https://pdsls.dev/at://did:plc:y33bag2x6rndakrseukqrtf3/com.shinolabs.pinksea.oekaki/3ldidgfrgak67"
+  },
+  {
+    "url": "https://sea.ata.moe/did:plc:vniq7totaxpl7bzlzt7rlhwu/oekaki/3lm2w6pjx6srx",
+    "output": "https://pdsls.dev/at://did:plc:vniq7totaxpl7bzlzt7rlhwu/com.shinolabs.pinksea.oekaki/3lm2w6pjx6srx"
+  },
+  {
+    "url": "https://pinksky.app/profile/retr0.id",
+    "output": "https://pdsls.dev/at://retr0.id"
+  },
+  {
+    "url": "https://pinksky.app/profile/did:plc:hvakvedv6byxhufjl23mfmsd/app.bsky.feed.like/3lkgimpsjac23",
+    "output": "https://pdsls.dev/at://did:plc:hvakvedv6byxhufjl23mfmsd/app.bsky.feed.like/3lkgimpsjac23"
+  },
+  {
+    "url": "https://pinksky.app/profile/did:plc:o2dz5dqkt64fdbvnutc4472w/app.bsky.feed.post/3lkghxf26qs22",
+    "output": "https://pdsls.dev/at://did:plc:o2dz5dqkt64fdbvnutc4472w/app.bsky.feed.post/3lkghxf26qs22"
+  },
+  {
+    "url": "https://psky.co/dreary.dev",
+    "output": "https://pdsls.dev/at://dreary.dev"
+  },
+  {
+    "url": "https://pinksky.app/profile/did:plc:w3sldsifm5pm4sojcqk2u4th/app.bsky.feed.post/3lkgjmnxawc2u?comments=at%3A%2F%2Fdid%3Aplc%3Aw3sldsifm5pm4sojcqk2u4th%2Fapp.bsky.feed.post%2F3lkgjmnxawc2u",
+    "output": "https://pdsls.dev/at://did:plc:w3sldsifm5pm4sojcqk2u4th/app.bsky.feed.post/3lkgjmnxawc2u"
+  },
+  {
+    "url": "https://pinksky.app/timeline?uri=at%3A%2F%2Fdid%3Aplc%3Aw3sldsifm5pm4sojcqk2u4th%2Fapp.bsky.feed.post%2F3lkbohumxoc2v&src=profile&index=2&handle=megrocks.com&showThreads=did%3Aplc%3Aw3sldsifm5pm4sojcqk2u4th",
+    "output": "https://pdsls.dev/at://did:plc:w3sldsifm5pm4sojcqk2u4th/app.bsky.feed.post/3lkbohumxoc2v"
+  },
+  {
+    "url": "https://plonk.li/u/did:plc:hx53snho72xoj7zqt5uice4u",
+    "output": "https://pdsls.dev/at://did:plc:hx53snho72xoj7zqt5uice4u"
+  },
+  {
+    "url": "https://plonk.li/p/1b",
+    "returned": null,
+    "output": "https://pdsls.dev"
+  },
+  {
+    "url": "https://popsky.social/review/at:/did:plc:3danwc67lo7obz2fmdg6jxcr/app.popsky.review/3lkey5zlkts2m",
+    "output": "https://pdsls.dev/at://did:plc:3danwc67lo7obz2fmdg6jxcr/app.popsky.review/3lkey5zlkts2m"
+  },
+  {
+    "url": "https://popsky.social/list/at:/did:plc:vqqvvqtd2jazpzref6brt3wn/app.popsky.list/3ljrg6ul2j22q",
+    "output": "https://pdsls.dev/at://did:plc:vqqvvqtd2jazpzref6brt3wn/app.popsky.list/3ljrg6ul2j22q"
+  },
+  {
+    "url": "https://popsky.social/profile/cjfulton.bsky.social/reviews",
+    "output": "https://pdsls.dev/at://cjfulton.bsky.social/app.popsky.review"
+  },
+  {
+    "url": "https://popsky.social/lists?authorDid=did%3Aplc%3Avqqvvqtd2jazpzref6brt3wn",
+    "output": "https://pdsls.dev/at://did:plc:vqqvvqtd2jazpzref6brt3wn"
+  },
+  {
+    "url": "https://popsky.social/reviews?authorDid=did%3Aplc%3Avqqvvqtd2jazpzref6brt3wn",
+    "output": "https://pdsls.dev/at://did:plc:vqqvvqtd2jazpzref6brt3wn"
+  },
+  {
+    "url": "https://recipe.exchange/recipes/01JF0B0ANBDG75R8Z5WZJDMMBX",
+    "returned": null,
+    "output": "https://pdsls.dev"
+  },
+  {
+    "url": "https://recipe.exchange/profiles/ngerakines.me",
+    "output": "https://pdsls.dev/at://ngerakines.me"
+  },
+  {
+    "url": "https://ruthub.com/kb/ruthub.com",
+    "output": "https://pdsls.dev/at://ruthub.com/com.ruthub.kanban/default"
+  },
+  {
+    "url": "https://ruthub.com/p/did:plc:vd3bvirbooxanq7rc4myzxym/17401621912133120",
+    "output": "https://pdsls.dev/at://did:plc:vd3bvirbooxanq7rc4myzxym/com.ruthub.entry/17401621912133120"
+  },
+  {
+    "url": "https://ruthub.com/rut/did:plc:vd3bvirbooxanq7rc4myzxym",
+    "output": "https://pdsls.dev/at://did:plc:vd3bvirbooxanq7rc4myzxym"
+  },
+  {
+    "url": "https://skyblur.uk/post/did:plc:hx53snho72xoj7zqt5uice4u/3lkalntftxk2f",
+    "output": "https://pdsls.dev/at://did:plc:hx53snho72xoj7zqt5uice4u/uk.skyblur.post/3lkalntftxk2f"
+  },
+  {
+    "url": "https://skychat.social/#thread/did:plc:veryepic2bagxnblv63a2hac/3l7t55u6srs2x",
+    "output": "https://pdsls.dev/at://did:plc:veryepic2bagxnblv63a2hac/app.bsky.feed.post/3l7t55u6srs2x"
+  },
+  {
+    "url": "https://skychat.social/#profile/did:plc:vwzwgnygau7ed7b7wt5ux7y2",
+    "output": "https://pdsls.dev/at://did:plc:vwzwgnygau7ed7b7wt5ux7y2"
+  },
+  {
+    "url": "https://skylight.social/profile/did:plc:hx53snho72xoj7zqt5uice4u/post/3llx2wxxf322y",
+    "returned": "at://did:plc:hx53snho72xoj7zqt5uice4u/app.bsky.feed.post/3llx2wxxf322y",
+    "output": "https://pdsls.dev/at://did:plc:hx53snho72xoj7zqt5uice4u/app.bsky.feed.post/3llx2wxxf322y"
+  },
+  {
+    "url": "https://skylights.my/profile/watwa.re",
+    "output": "https://pdsls.dev/at://watwa.re/my.skylights.rel"
+  },
+  {
+    "url": "https://blue.mackuba.eu/skythread/?author=danabra.mov&post=3l6zrmascbq2c",
+    "output": "https://pdsls.dev/at://danabra.mov/app.bsky.feed.post/3l6zrmascbq2c"
+  },
+  {
+    "url": "https://skyview.social/?url=https%3A%2F%2Fbsky.app%2Fprofile%2Fpfrazee.com%2Fpost%2F3jhnzcfawac27&viewtype=tree",
+    "output": "https://pdsls.dev/at://pfrazee.com/app.bsky.feed.post/3jhnzcfawac27"
+  },
+  {
+    "url": "https://skywatched.app/review/at%3A%2F%2Fdid%3Aplc%3Ahsqwcidfez66lwm3gxhfv5in%2Fmy.skylights.rel%2F3lk4ops7mow2b",
+    "output": "https://pdsls.dev/at://did:plc:hsqwcidfez66lwm3gxhfv5in/my.skylights.rel/3lk4ops7mow2b"
+  },
+  {
+    "url": "https://skywatched.app/user/goose.art",
+    "output": "https://pdsls.dev/at://goose.art"
+  },
+  {
+    "url": "https://smokesignal.events/did:plc:iztv76aq7fbpxmyjwqv5vrhz?tab=history&",
+    "output": "https://pdsls.dev/at://did:plc:iztv76aq7fbpxmyjwqv5vrhz/events.smokesignal.app.profile/self"
+  },
+  {
+    "url": "https://smokesignal.events/did:plc:tgfzv5irks5acnmk75j4elky/3lakhzmdz3j23",
+    "output": "https://pdsls.dev/at://did:plc:tgfzv5irks5acnmk75j4elky/events.smokesignal.calendar.event/3lakhzmdz3j23"
+  },
+  {
+    "url": "https://stream.place",
+    "output": "https://pdsls.dev"
+  },
+  {
+    "url": "https://stream.place/justin.jplt.com?did=did%3Aplc%3Aa5mgfv3la6g7ww2ptxlwafhk&time=2025-03-26T16%3A56%3A23.229Z",
+    "output": "https://pdsls.dev/at://did:plc:a5mgfv3la6g7ww2ptxlwafhk/place.stream.livestream/3llcavuf2422v"
+  },
+  {
+    "url": "https://stream.place/mamemomonga.bsky.social?did=did%3Aplc%3Anhlqb25lxuqovznalcgbj5qd&time=2025-04-05T04%3A48%3A18.587Z",
+    "output": "https://pdsls.dev/at://did:plc:nhlqb25lxuqovznalcgbj5qd/place.stream.livestream/3lm24veduwe24"
+  },
+  {
+    "url": "https://supercoolclient.pages.dev/did:plc:avlpu4l2j5u3johint7tqrmu/post/3lk4qcbspkk2w",
+    "output": "https://pdsls.dev/at://did:plc:avlpu4l2j5u3johint7tqrmu/app.bsky.feed.post/3lk4qcbspkk2w"
+  },
+  {
+    "url": "https://supercoolclient.pages.dev/did:plc:x7xbzcp7l3vnqdneodcii5u7",
+    "output": "https://pdsls.dev/at://did:plc:x7xbzcp7l3vnqdneodcii5u7"
+  },
+  {
+    "url": "https://swablu.pages.dev/#/list/at%3A%2F%2Fdid%3Aplc%3Acoe636ufo6qkscxl62rspep6%2Fapp.bsky.graph.list%2F3lcjxjuzfil2r",
+    "output": "https://pdsls.dev/at://did:plc:coe636ufo6qkscxl62rspep6/app.bsky.graph.list/3lcjxjuzfil2r"
+  },
+  {
+    "url": "https://swablu.pages.dev/#/post/at%3A%2F%2Fdid%3Aplc%3Abnqkww7bjxaacajzvu5gswdf%2Fapp.bsky.feed.post%2F3lik7if2hos2j",
+    "output": "https://pdsls.dev/at://did:plc:bnqkww7bjxaacajzvu5gswdf/app.bsky.feed.post/3lik7if2hos2j"
+  },
+  {
+    "url": "https://swablu.pages.dev/#/profile/did%3Aplc%3Abnqkww7bjxaacajzvu5gswdf",
+    "output": "https://pdsls.dev/at://did:plc:bnqkww7bjxaacajzvu5gswdf"
+  },
+  {
+    "url": "https://tangled.sh/@mary.my.id",
+    "output": "https://pdsls.dev/at://mary.my.id"
+  },
+  {
+    "url": "https://tangled.sh/@mary.my.id/boat",
+    "output": "https://pdsls.dev/at://did:plc:ia76kvnndjutgedggx2ibrem/sh.tangled.repo/3lk3ewpvur622"
+  },
+  {
+    "url": "https://whtwnd.com/hailey.at/entries/Hello%20Atproto",
+    "output": "https://pdsls.dev/at://did:plc:oisofpd7lj26yvgiivf3lxsi/com.whtwnd.blog.entry/3kpqdnwwbbs2i"
+  },
+  {
+    "url": "https://whtwnd.com/hailey.at/entries/Why%20post%20anywhere%20else%20when%20the%20engagement%20is%20on%20Bluesky%3F?rkey=3laq5rt7era2x",
+    "output": "https://pdsls.dev/at://hailey.at/com.whtwnd.blog.entry/3laq5rt7era2x"
+  },
+  {
+    "url": "https://whtwnd.com/dreary.dev/3lche4zpqex27#user-content-fnref-8",
+    "output": "https://pdsls.dev/at://dreary.dev/com.whtwnd.blog.entry/3lche4zpqex27"
+  },
+  {
+    "url": "https://whtwnd.com/dreary.dev/entries/Reply%20to%20Dave#user-content-fn-1",
+    "output": "https://pdsls.dev/at://did:plc:hx53snho72xoj7zqt5uice4u/com.whtwnd.blog.entry/3lchf56bwlt24"
+  },
+  {
+    "url": "https://whtwnd.com/did:plc:hx53snho72xoj7zqt5uice4u/3lchgdmecam2u/bafyreidhaeiux73iea6vxev5xdpkjgu55ston36gdk43rzpffufc6hd2ui",
+    "output": "https://pdsls.dev/at://did:plc:hx53snho72xoj7zqt5uice4u/com.whtwnd.blog.entry/3lchgdmecam2u"
+  },
+  {
+    "url": "https://woosh.link/woosh.link",
+    "output": "https://pdsls.dev/at://woosh.link"
+  },
+  {
+    "url": "https://public.api.bsky.app/xrpc/com.atproto.repo.getRecord?repo=did:plc:hx53snho72xoj7zqt5uice4u&collection=app.bsky.actor.profile&rkey=self",
+    "output": "https://pdsls.dev/at://did:plc:hx53snho72xoj7zqt5uice4u/app.bsky.actor.profile/self"
+  },
+  {
+    "url": "https://woodtuft.us-west.host.bsky.network/xrpc/com.atproto.sync.listRepos?limit=1000",
+    "output": "https://pdsls.dev/woodtuft.us-west.host.bsky.network"
+  },
+  {
+    "url": "https://hollowfoot.us-west.host.bsky.network/xrpc/com.atproto.repo.listRecords?repo=did:plc:watlxw5urzxprk2tziey3ocl&collection=app.bsky.feed.like&limit=100",
+    "output": "https://pdsls.dev/at://did:plc:watlxw5urzxprk2tziey3ocl/app.bsky.feed.like"
+  },
+  {
+    "url": "https://hollowfoot.us-west.host.bsky.network/xrpc/com.atproto.sync.listBlobs?did=did:plc:watlxw5urzxprk2tziey3ocl&limit=1000",
+    "output": "https://pdsls.dev/at://did:plc:watlxw5urzxprk2tziey3ocl/blobs"
+  },
+  {
+    "uri": "at://did:plc:jkjaihp54h2aholmwipud5hv/com.atprofile.beta.profile/self",
+    "output": "https://atprofile.com/did:plc:jkjaihp54h2aholmwipud5hv"
+  },
+  {
+    "uri": "at://did:plc:7xfdxduygw3j6t5x7nququwy/blue.badge.collection/3lkez7zyspv2k",
+    "output": "https://atproto.camp/did:plc:7xfdxduygw3j6t5x7nququwy/3lkez7zyspv2k"
+  },
+  {
+    "uri": "at://did:plc:hx53snho72xoj7zqt5uice4u/blue.place.pixel/gq3daobugezto",
+    "output": "https://place.blue"
+  },
+  {
+    "uri": "at://did:plc:p2cp5gopk7mgjegy6wadk3ep/app.bsky.feed.post/3lkfs57byqk2k",
+    "output": "https://bsky.app/profile/did:plc:p2cp5gopk7mgjegy6wadk3ep/post/3lkfs57byqk2k"
+  },
+  {
+    "uri": "at://did:plc:p2cp5gopk7mgjegy6wadk3ep/app.bsky.feed.like/3lkfs5cibmf2s",
+    "output": "https://bsky.app/profile/did:plc:p2cp5gopk7mgjegy6wadk3ep"
+  },
+  {
+    "uri": "at://did:plc:p2cp5gopk7mgjegy6wadk3ep/app.bsky.graph.starterpack/3kztso5fnic24",
+    "output": "https://bsky.app/starter-pack/did:plc:p2cp5gopk7mgjegy6wadk3ep/3kztso5fnic24"
+  },
+  {
+    "uri": "at://did:plc:p2cp5gopk7mgjegy6wadk3ep/app.bsky.graph.list/3kztso4vb7k22",
+    "output": "https://bsky.app/profile/did:plc:p2cp5gopk7mgjegy6wadk3ep/lists/3kztso4vb7k22"
+  },
+  {
+    "uri": "at://did:plc:p2cp5gopk7mgjegy6wadk3ep/app.bsky.feed.generator/swifties.social",
+    "output": "https://bsky.app/profile/did:plc:p2cp5gopk7mgjegy6wadk3ep/feed/swifties.social"
+  },
+  {
+    "uri": "at://did:plc:7qitycu5fq3ijt6vkprpfhfo/buzz.bookhive.book/3ljzug6alc22q",
+    "output": "https://bookhive.buzz/books/bk_vJqvnlVDObZ8WI8IDikG"
+  },
+  {
+    "uri": "at://did:plc:hx53snho72xoj7zqt5uice4u/buzz.bookhive.buzz/3lkggokbnts2h",
+    "output": "https://bookhive.buzz/books/bk_3bUlK3bFMgFFuJXP4wd3"
+  },
+  {
+    "uri": "at://did:plc:hx53snho72xoj7zqt5uice4u/buzz.bookhive.buzz",
+    "output": "https://bookhive.buzz/profile/did:plc:hx53snho72xoj7zqt5uice4u"
+  },
+  {
+    "uri": "at://did:plc:gq4fo3u6tqzzdkjlwzpb23tj/im.flushing.right.now/3lk7h3dg2ws2d",
+    "output": "https://flushes.app/profile/dame.is"
+  },
+  {
+    "uri": "at://did:plc:2xau7wbgdq4phuou2ypwuen7/fyi.unravel.frontpage.comment/3ljivixecy42a",
+    "output": "https://frontpage.fyi/post/did:plc:tas6hj2xjrqben5653v5kohk/3ljiv4fprds2s/did:plc:2xau7wbgdq4phuou2ypwuen7/3ljivixecy42a"
+  },
+  {
+    "uri": "at://did:plc:2xau7wbgdq4phuou2ypwuen7/fyi.unravel.frontpage.post/3lk4ec25tzp2c",
+    "output": "https://frontpage.fyi/post/did:plc:2xau7wbgdq4phuou2ypwuen7/3lk4ec25tzp2c"
+  },
+  {
+    "uri": "at://did:plc:2xau7wbgdq4phuou2ypwuen7/fyi.unravel.frontpage.post.vote/3kv4vnvnodr2y",
+    "output": "https://frontpage.fyi/profile/did:plc:2xau7wbgdq4phuou2ypwuen7"
+  },
+  {
+    "uri": "at://did:web:hugeblank.dev/live.grayhaze.content.stream/3ldwoox2cx22m",
+    "output": "https://grayhaze.live/did:web:hugeblank.dev/3ldwoox2cx22m"
+  },
+  {
+    "uri": "at://did:web:hugeblank.dev/live.grayhaze.actor.channel/self",
+    "output": "https://grayhaze.live/did:web:hugeblank.dev"
+  },
+  {
+    "uri": "at://did:web:hugeblank.dev/live.grayhaze.format.hls/3ldwoo3lnr22m",
+    "output": "https://grayhaze.live/did:web:hugeblank.dev/3ldwoox2cx22m"
+  },
+  {
+    "uri": "at://did:web:hugeblank.dev/live.grayhaze.format.hls/3lds7rcapo22m",
+    "output": "https://grayhaze.live/did:web:hugeblank.dev"
+  },
+  {
+    "uri": "at://did:web:hugeblank.dev/live.grayhaze.interaction.chat/3ldwrna46ps2m",
+    "output": "https://grayhaze.live/did:web:hugeblank.dev/3ldwoox2cx22m"
+  },
+  {
+    "uri": "at://did:plc:4gow62pk3vqpuwiwaslcwisa/blue.linkat.board/self",
+    "output": "https://linkat.blue/did:plc:4gow62pk3vqpuwiwaslcwisa"
+  },
+  {
+    "uri": "at://did:plc:hx53snho72xoj7zqt5uice4u/link.pastesphere.snippet/3liv2xijzm22b",
+    "output": "https://pastesphere.link/user/did:plc:hx53snho72xoj7zqt5uice4u/snippet/3liv2xijzm22b"
+  },
+  {
+    "uri": "at://did:plc:hvakvedv6byxhufjl23mfmsd/xyz.jeroba.tags.tag/3lisuz3o5qc2e",
+    "output": "https://pinboards.jeroba.xyz/profile/did:plc:hvakvedv6byxhufjl23mfmsd/board/3lisuz3o5qc2e"
+  },
+  {
+    "uri": "at://did:plc:bj3xr7ytf2mpglcsvcst7ogt/com.shinolabs.pinksea.oekaki/3lbaugujgac2n",
+    "output": "https://pinksea.art/did:plc:bj3xr7ytf2mpglcsvcst7ogt/oekaki/3lbaugujgac2n"
+  },
+  {
+    "uri": "at://did:plc:hx53snho72xoj7zqt5uice4u/social.pinksky.app.preference/3linihst3u722",
+    "output": "https://pinksky.app/profile/did:plc:hx53snho72xoj7zqt5uice4u"
+  },
+  {
+    "uri": "at://did:plc:355lbopbpckczt672hss2ra4/li.plonk.paste/3lkf64noc5k2k",
+    "output": "https://plonk.li/u/did:plc:355lbopbpckczt672hss2ra4"
+  },
+  {
+    "uri": "at://did:plc:vqqvvqtd2jazpzref6brt3wn/app.popsky.review/3lkaaaehouk2y",
+    "output": "https://popsky.social/review/at://did:plc:vqqvvqtd2jazpzref6brt3wn/app.popsky.review/3lkaaaehouk2y"
+  },
+  {
+    "uri": "at://did:plc:vqqvvqtd2jazpzref6brt3wn/app.popsky.listItem/3lkd2gxnfrs2m",
+    "output": "https://popsky.social/list/at://did:plc:vqqvvqtd2jazpzref6brt3wn/app.popsky.list/3ljrg7jyh4s2q"
+  },
+  {
+    "uri": "at://did:plc:vqqvvqtd2jazpzref6brt3wn/app.popsky.list/3ljtjowevxc2q",
+    "output": "https://popsky.social/list/at://did:plc:vqqvvqtd2jazpzref6brt3wn/app.popsky.list/3ljtjowevxc2q"
+  },
+  {
+    "uri": "at://did:plc:vqqvvqtd2jazpzref6brt3wn/app.popsky.like/3lkeyssgokk2m",
+    "output": "https://popsky.social/review/at://did:plc:3danwc67lo7obz2fmdg6jxcr/app.popsky.review/3lkey5zlkts2m"
+  },
+  {
+    "uri": "at://did:plc:vqqvvqtd2jazpzref6brt3wn/app.popsky.comment/3ljkslxhse22u",
+    "output": "https://popsky.social/review/at://did:plc:ofrbh253gwicbkc5nktqepol/app.popsky.review/3ljk2wnjpo22u"
+  },
+  {
+    "uri": "at://did:plc:b3pn34agqqchkaf75v7h43dk/social.psky.chat.message",
+    "output": "https://psky.social"
+  },
+  {
+    "uri": "at://did:plc:iwtmkowtwqwjumuk22qhvoqc/exchange.recipe.recipe/01JHV45BN4JM40DBKPXPFERXN7",
+    "output": "https://recipe.exchange/recipes/01JHV45BN4JM40DBKPXPFERXN7"
+  },
+  {
+    "uri": "at://did:plc:iwtmkowtwqwjumuk22qhvoqc/exchange.recipe.comment/01JH909AWQKC857RVE89H63VXR",
+    "output": "https://recipe.exchange/recipes/01JH78172FHQSKC36608B39JYV"
+  },
+  {
+    "uri": "at://did:plc:iwtmkowtwqwjumuk22qhvoqc/exchange.recipe.collection/01JFMSBYNSD3YAR75NFWNKRCVX",
+    "output": "https://recipe.exchange/collections/01JFMSBYNSD3YAR75NFWNKRCVX"
+  },
+  {
+    "uri": "at://did:plc:vd3bvirbooxanq7rc4myzxym/com.ruthub.entry/17401621912133120",
+    "output": "https://ruthub.com/p/did:plc:vd3bvirbooxanq7rc4myzxym/17401621912133120"
+  },
+  {
+    "uri": "at://did:plc:vd3bvirbooxanq7rc4myzxym/com.ruthub.kanban/default",
+    "output": "https://ruthub.com/kb/did:plc:vd3bvirbooxanq7rc4myzxym"
+  },
+  {
+    "uri": "at://did:plc:hx53snho72xoj7zqt5uice4u/uk.skyblur.post/3lkalntftxk2f",
+    "output": "https://skyblur.uk/post/did:plc:hx53snho72xoj7zqt5uice4u/3lkalntftxk2f"
+  },
+  {
+    "uri": "at://did:plc:hx53snho72xoj7zqt5uice4u/my.skylights.rel/3lka75lkygc2k",
+    "output": "https://skywatched.app/review/at%3A%2F%2Fdid%3Aplc%3Ahx53snho72xoj7zqt5uice4u%2Fmy.skylights.rel%2F3lka75lkygc2k"
+  },
+  {
+    "uri": "at://did:plc:hx53snho72xoj7zqt5uice4u/my.skylights.rel/3lc7cyds5al2w",
+    "output": "https://skylights.my/profile/did:plc:hx53snho72xoj7zqt5uice4u"
+  },
+  {
+    "uri": "at://did:plc:hx53snho72xoj7zqt5uice4u/app.skywatched.settings/self",
+    "output": "https://skywatched.app/user/dreary.dev"
+  },
+  {
+    "uri": "at://did:plc:tgfzv5irks5acnmk75j4elky/events.smokesignal.calendar.event/3lakhzmdz3j23",
+    "output": "https://smokesignal.events/did:plc:tgfzv5irks5acnmk75j4elky/3lakhzmdz3j23"
+  },
+  {
+    "uri": "at://did:plc:2zmxikig2sj7gqaezl5gntae/place.stream.livestream/3lm3mow2iy22x",
+    "output": "https://stream.place/iame.li"
+  },
+  {
+    "uri": "at://did:plc:2zmxikig2sj7gqaezl5gntae/place.stream.chat.profile",
+    "output": "https://stream.place/iame.li"
+  },
+  {
+    "uri": "at://did:plc:2zmxikig2sj7gqaezl5gntae/place.stream.key/3lh66o4ariq2t",
+    "output": "https://stream.place/iame.li"
+  },
+  {
+    "uri": "at://did:plc:2zmxikig2sj7gqaezl5gntae/place.stream.livestream/3lm3mow2iy22x",
+    "output": "https://stream.place/iame.li"
+  },
+  {
+    "uri": "at://did:plc:hwevmowznbiukdf6uk5dwrrq/sh.tangled.repo/3ljtxdvg6bt22",
+    "output": "https://tangled.sh/did:plc:hwevmowznbiukdf6uk5dwrrq/hmmm"
+  },
+  {
+    "uri": "at://did:plc:hwevmowznbiukdf6uk5dwrrq/sh.tangled.repo.issue/3ljryyovxgi22",
+    "output": "https://tangled.sh/did:plc:hwevmowznbiukdf6uk5dwrrq/another/issues/1"
+  },
+  {
+    "uri": "at://did:plc:hwevmowznbiukdf6uk5dwrrq/sh.tangled.repo.issue.comment/3lk7c6e3drl22",
+    "output": "https://tangled.sh/did:plc:wshs7t2adsemcrrd4snkeqli/core/issues/38"
+  },
+  {
+    "uri": "at://did:plc:hwevmowznbiukdf6uk5dwrrq/sh.tangled.repo.issue.state/3lkb2wcdw3g22",
+    "output": "https://tangled.sh/did:plc:hwevmowznbiukdf6uk5dwrrq"
+  },
+  {
+    "uri": "at://did:plc:hwevmowznbiukdf6uk5dwrrq/sh.tangled.repo.pull/3lkdophajuy22",
+    "output": "https://tangled.sh/did:plc:hwevmowznbiukdf6uk5dwrrq/test/pulls/1"
+  },
+  {
+    "uri": "at://did:plc:hwevmowznbiukdf6uk5dwrrq/sh.tangled.repo.pull.comment/3lkdmp3yawm22",
+    "output": "https://tangled.sh/did:plc:hwevmowznbiukdf6uk5dwrrq/test/pulls/7"
+  },
+  {
+    "uri": "at://did:plc:hx53snho72xoj7zqt5uice4u/sh.tangled.feed.star/3lk6syz7fnb22",
+    "output": "https://tangled.sh/did:plc:ia76kvnndjutgedggx2ibrem/aglais"
+  },
+  {
+    "uri": "at://did:plc:oisofpd7lj26yvgiivf3lxsi/com.whtwnd.blog.entry/3laq5rt7era2x",
+    "output": "https://whtwnd.com/did:plc:oisofpd7lj26yvgiivf3lxsi/3laq5rt7era2x"
+  },
+  {
+    "uri": "at://did:plc:id5dikobjnpksmozcdb6uybm/link.woosh.linkPage",
+    "output": "https://woosh.link/woosh.link"
+  },
+  {
+    "uri": "at://did:plc:oisofpd7lj26yvgiivf3lxsi",
+    "output": "https://pds.haileyok.com/xrpc/com.atproto.repo.describeRepo?repo=did:plc:oisofpd7lj26yvgiivf3lxsi",
+    "settings": {
+      "pdslsOpensApi": true
+    }
+  },
+  {
+    "uri": "at://did:plc:oisofpd7lj26yvgiivf3lxsi/blobs",
+    "output": "https://pds.haileyok.com/xrpc/com.atproto.sync.listBlobs?did=did:plc:oisofpd7lj26yvgiivf3lxsi&limit=1000",
+    "settings": {
+      "pdslsOpensApi": true
+    }
+  },
+  {
+    "uri": "at://did:plc:oisofpd7lj26yvgiivf3lxsi/app.bsky.feed.threadgate",
+    "output": "https://pds.haileyok.com/xrpc/com.atproto.repo.listRecords?repo=did:plc:oisofpd7lj26yvgiivf3lxsi&collection=app.bsky.feed.threadgate&limit=100",
+    "settings": {
+      "pdslsOpensApi": true
+    }
+  },
+  {
+    "uri": "at://did:plc:oisofpd7lj26yvgiivf3lxsi/app.bsky.graph.follow/3ljhao2uhxk2w",
+    "output": "https://pds.haileyok.com/xrpc/com.atproto.repo.getRecord?repo=did:plc:oisofpd7lj26yvgiivf3lxsi&collection=app.bsky.graph.follow&rkey=3ljhao2uhxk2w",
+    "settings": {
+      "pdslsOpensApi": true
+    }
+  }
+]
