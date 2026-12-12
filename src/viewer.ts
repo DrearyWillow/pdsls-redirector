@@ -29,6 +29,9 @@ export async function viewer(
         const p = await parent('post', 'fyi.unravel.frontpage.post')
         return 'https://frontpage.fyi/post/' + p.actor + '/' + p.key + '/' + a + '/' + k
       }
+      case 'buzz.bookhive.catalogBook':
+        if (/^[\w-]+$/.test(k)) return 'https://bookhive.buzz/books/' + k
+        break
       case 'buzz.bookhive.book':
       case 'buzz.bookhive.buzz': {
         const book = c.endsWith('.buzz')

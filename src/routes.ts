@@ -29,6 +29,7 @@ const clients = [
 type Rule = { host: string; path: string; collection?: string; fixedKey?: string }
 export const routes = new Map<string, Rule[]>()
 const inverse = new Map<string, Rule>()
+const listings = new Map<string, Rule>()
 function add(hosts: string | string[], path: string, collection?: string, fixedKey?: string) {
   for (const host of [hosts].flat()) {
     const rules = routes.get(host) ?? []
@@ -38,9 +39,11 @@ function add(hosts: string | string[], path: string, collection?: string, fixedK
   }
 }
 // Only these canonical rules are reversible. Aliases use add().
+// A path with no key or fixed key is the page for a whole collection.
 function pair(host: string, path: string, collection: string, fixedKey?: string) {
-  if (inverse.has(collection)) throw Error('Duplicate viewer ' + collection)
-  inverse.set(collection, { host, path, collection, fixedKey })
+  const map = fixedKey || path.includes(':key') ? inverse : listings
+  if (map.has(collection)) throw Error('Duplicate viewer ' + collection)
+  map.set(collection, { host, path, collection, fixedKey })
   add(host, path, collection, fixedKey)
 }
 for (const [path, c] of [
@@ -89,7 +92,7 @@ add(
 )
 add('supercoolclient.pages.dev', '/:actor/post/:key', post)
 pair('sprk.so', '/post/:did/:key', 'so.sprk.feed.post')
-add('sprk.so', '/profile/:actor', 'so.sprk.actor.profile', 'self')
+pair('sprk.so', '/profile/:actor', 'so.sprk.actor.profile', 'self')
 pair('grain.social', '/profile/:actor/gallery/:key', 'social.grain.gallery')
 pair('delve.town', '/profile/:actor/post/:key', 'town.delve.feed.post')
 pair('semble.so', '/profile/:actor/collections/:key', 'network.cosmik.collection')
@@ -123,19 +126,20 @@ add('myb.zeu.dev', '/p/:actor/:key', post)
 add('useouranos.app', '/dashboard/user/:actor')
 add('useouranos.app', '/dashboard/user/:actor/post/:key', post)
 pair('pastesphere.link', '/user/:actor/snippet/:key', 'link.pastesphere.snippet')
-add('pastesphere.link', '/user/:actor', 'link.pastesphere.snippet')
+pair('pastesphere.link', '/user/:actor', 'link.pastesphere.snippet')
 pair('pinboards.jeroba.xyz', '/profile/:actor/board/:key', 'xyz.jeroba.tags.tag')
 pair('pinksea.art', '/:actor/oekaki/:key', 'com.shinolabs.pinksea.oekaki')
 add('sea.ata.moe', '/:actor/oekaki/:key', 'com.shinolabs.pinksea.oekaki')
-add(['sea.ata.moe', 'pinksea.art'], '/:actor', 'com.shinolabs.pinksea.oekaki')
+pair('pinksea.art', '/:actor', 'com.shinolabs.pinksea.oekaki')
+add('sea.ata.moe', '/:actor', 'com.shinolabs.pinksea.oekaki')
 add('plonk.li', '/u/:actor')
-add('popsky.social', '/profile/:actor/reviews', 'app.popsky.review')
-add('popsky.social', '/profile/:actor/lists', 'app.popsky.list')
+pair('popsky.social', '/profile/:actor/reviews', 'app.popsky.review')
+pair('popsky.social', '/profile/:actor/lists', 'app.popsky.list')
 add('popsky.social', '/profile/:actor')
 add('recipe.exchange', '/profiles/:actor')
 pair('ruthub.com', '/kb/:actor', 'com.ruthub.kanban', 'default')
 pair('ruthub.com', '/p/:actor/:key', 'com.ruthub.entry')
-add('ruthub.com', '/blog/:actor', 'com.ruthub.entry')
+pair('ruthub.com', '/blog/:actor', 'com.ruthub.entry')
 for (const p of ['at', 'rut']) add('ruthub.com', '/' + p + '/:actor')
 pair('skyblur.uk', '/post/:actor/:key', 'uk.skyblur.post')
 add('skylights.my', '/profile/:actor', 'my.skylights.rel')
@@ -143,7 +147,7 @@ add('skywatched.app', '/user/:actor')
 pair('smokesignal.events', '/:actor', 'events.smokesignal.app.profile', 'self')
 pair('smokesignal.events', '/:actor/:key', 'events.smokesignal.calendar.event')
 pair('whtwnd.com', '/:actor/:key', 'com.whtwnd.blog.entry')
-add('whtwnd.com', '/:actor', 'com.whtwnd.blog.entry')
+pair('whtwnd.com', '/:actor', 'com.whtwnd.blog.entry')
 for (const name of ['curation-lists', 'moderation-lists'])
   add('aglais.pages.dev', '/:actor/' + name + '/:key', list)
 const anartia = 'anartia.kelinci.net'
@@ -169,10 +173,10 @@ export function match(host: string, parts: string[]) {
   }
 }
 export function directViewer(t: At, viewer: string) {
-  if (!t.key) return
-  const rule = inverse.get(t.collection)
+  if (t.kind === 'repo') return
+  const rule = (t.key ? inverse : listings).get(t.collection)
   if (!rule || (rule.fixedKey && rule.fixedKey !== t.key)) return
   const host = rule.host === 'bsky.app' ? viewer : rule.host
   const path = host === 'parfait.social' ? rule.path.replace('/profile', '') : rule.path
-  return 'https://' + host + path.replace(/:actor|:did/, t.actor).replace(':key', t.key)
+  return 'https://' + host + path.replace(/:actor|:did/, t.actor).replace(':key', t.key ?? '')
 }

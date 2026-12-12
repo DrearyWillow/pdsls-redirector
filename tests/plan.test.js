@@ -58,6 +58,17 @@ test('collection-specific rules and inverse mappings', async () => {
     assert.deepEqual(await offline(page, { tags: [ref] }), nav(pds))
     assert.deepEqual(await offline(pds), nav(page))
   }
+  for (const [col, page] of [
+    ['buzz.bookhive.catalogBook/bk_hLsQlj3lYe2niDNC6StC', 'bookhive.buzz/books/bk_hLsQlj3lYe2niDNC6StC'],
+    ['so.sprk.actor.profile/self', 'sprk.so/profile/' + alice],
+    ['app.popsky.review', 'popsky.social/profile/' + alice + '/reviews'],
+    ['app.popsky.list', 'popsky.social/profile/' + alice + '/lists'],
+    ['com.whtwnd.blog.entry', 'whtwnd.com/' + alice],
+    ['com.shinolabs.pinksea.oekaki', 'pinksea.art/' + alice],
+    ['link.pastesphere.snippet', 'pastesphere.link/user/' + alice],
+    ['com.ruthub.entry', 'ruthub.com/blog/' + alice],
+  ])
+    assert.deepEqual(await offline(home + '/at://' + alice + '/' + col), nav('https://' + page))
   assert.deepEqual(
     await offline(home + '/' + ref, { options: { viewer: 'parfait.social' } }),
     nav('https://parfait.social/' + alice + '/post/test'),
