@@ -9,6 +9,17 @@ const reset = form.querySelector<HTMLButtonElement>('#reset')!
 const newTab = form.querySelector<HTMLInputElement>('[name=openInNewTab]')!
 document.getElementById(firefox ? 'firefox' : 'chrome')!.hidden = false
 
+// Extension pages cannot navigate to about: or chrome: URLs through a plain link.
+declare const browser: { commands: { openShortcutSettings(): Promise<void> } }
+document.querySelector<HTMLAnchorElement>('#addons')!.onclick = (event) => {
+  event.preventDefault()
+  void browser.commands.openShortcutSettings()
+}
+document.querySelector<HTMLAnchorElement>('#shortcuts')!.onclick = (event) => {
+  event.preventDefault()
+  void api.tabs.create({ url: 'chrome://extensions/shortcuts' })
+}
+
 // Keep focus on the button while the active option moves. Escape cancels the preview.
 function picker(id: string) {
   const trigger = document.querySelector<HTMLButtonElement>('#' + id)!

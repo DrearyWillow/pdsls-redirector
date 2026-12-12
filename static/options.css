@@ -38,6 +38,10 @@ fieldset {
   min-height: 2.4rem;
   padding: 0.9rem 0;
 }
+.row > label {
+  justify-self: start;
+  cursor: pointer;
+}
 input {
   margin: 0;
   width: 1.1rem;
@@ -154,6 +158,15 @@ p {
   font-size: 0.9rem;
   margin-top: 1.5rem;
 }
+a {
+  color: var(--accent);
+}
+.gear {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  fill: light-dark(#202637, #ecf2fa);
+}
 strong {
   font-weight: 500;
   color: light-dark(#202637, #ecf2fa);
@@ -162,10 +175,10 @@ strong {
   main {
     margin: 1.5rem auto;
   }
-  div.row {
+  .row:has(.picker) {
     grid-template-columns: 1fr;
   }
-  label.row {
+  .row:has([type='checkbox']) {
     grid-template-columns: 1fr auto;
   }
 }

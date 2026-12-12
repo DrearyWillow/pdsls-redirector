@@ -8,18 +8,22 @@
     <h1>Settings</h1>
     <form id="prefs">
       <fieldset disabled>
-        <label class="row">Open in a new tab <input type="checkbox" name="openInNewTab" /></label>
         <div class="row">
-          <label for="viewer">Bluesky viewer</label>
+          <label for="openInNewTab">Open in a new tab</label>
+          <input type="checkbox" id="openInNewTab" name="openInNewTab" />
+        </div>
+        <div class="row">
+          <span id="viewer-label">Bluesky viewer</span>
           <div class="picker">
             <button
               type="button"
               id="viewer"
               role="combobox"
+              aria-labelledby="viewer-label viewer"
               aria-expanded="false"
               aria-controls="viewers"
             ></button>
-            <div id="viewers" role="listbox" aria-label="Bluesky viewer" hidden>
+            <div id="viewers" role="listbox" aria-labelledby="viewer-label" hidden>
               <div role="option">bsky.app</div>
               <div role="option">deer.social</div>
               <div role="option">parfait.social</div>
@@ -27,16 +31,17 @@
           </div>
         </div>
         <div class="row">
-          <label for="json">Open JSON</label>
+          <span id="json-label">Open JSON</span>
           <div class="picker">
             <button
               type="button"
               id="json"
               role="combobox"
+              aria-labelledby="json-label json"
               aria-expanded="false"
               aria-controls="modes"
             ></button>
-            <div id="modes" role="listbox" aria-label="Open JSON" hidden>
+            <div id="modes" role="listbox" aria-labelledby="json-label" hidden>
               <div role="option" data-value="fallback">When no viewer is available</div>
               <div role="option" data-value="pdsls">From PDSls</div>
               <div role="option" data-value="always">Always</div>
@@ -51,10 +56,21 @@
       </fieldset>
     </form>
     <p id="firefox" hidden>
-      To edit shortcuts, open <code>about:addons</code> and choose
-      <strong>Manage Extension Shortcuts</strong> from the tools menu.
+      To edit keyboard shortcuts, open <a href="about:addons" id="addons"><code>about:addons</code></a
+      >, click the
+      <svg class="gear" fill-rule="evenodd" viewBox="0 0 16 16" role="img" aria-label="gear">
+        <path
+          d="M6.6 1h2.8l.4 1.9 1.2.7 1.8-.6 1.4 2.4-1.4 1.3v1.4l1.4 1.3-1.4 2.4-1.8-.6-1.2.7-.4 1.9H6.6l-.4-1.9-1.2-.7-1.8.6-1.4-2.4L3.2 8.7V7.3L1.8 6l1.4-2.4 1.8.6 1.2-.7zM8 5.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z"
+        />
+      </svg>
+      tools button and choose <strong>Manage Extension Shortcuts</strong>.
     </p>
-    <p id="chrome" hidden>Edit keyboard shortcuts at <code>chrome://extensions/shortcuts</code>.</p>
+    <p id="chrome" hidden>
+      Edit keyboard shortcuts at
+      <a href="chrome://extensions/shortcuts" id="shortcuts"
+        ><code>chrome://extensions/shortcuts</code></a
+      >.
+    </p>
   </main>
   <script src="options.js"></script>
 </html>

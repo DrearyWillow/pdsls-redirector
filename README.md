@@ -17,7 +17,7 @@ The builds target Chromium 157+ and Firefox 140+. Both use Manifest V3. The ZIPs
 | Copy AT URI | Context menu, Ctrl+Shift+2 |
 | Settings | Right-click the toolbar icon and choose **Settings** |
 
-Firefox also offers preferences in `about:addons` under Extensions → PDSls Redirector → ⋯. For keyboard shortcuts, use [Manage Extension Shortcuts](https://support.mozilla.org/en-US/kb/manage-extension-shortcuts-firefox) in Firefox or `chrome://extensions/shortcuts` in Chrome. Browser shortcuts take precedence over suggested keys.
+Firefox also offers preferences in `about:addons` under Extensions → PDSls Redirector → ⋯. For keyboard shortcuts, use [Manage Extension Shortcuts](https://support.mozilla.org/en-US/kb/manage-extension-shortcuts-firefox) in Firefox or `chrome://extensions/shortcuts` in Chrome. The settings page links to both. Browser shortcuts take precedence over suggested keys.
 
 - **Open in a new tab** is on by default. Same-tab navigation stops if the initiating page changes.
 - **Bluesky viewer** selects Bluesky, Deer or Parfait for reverse links.
