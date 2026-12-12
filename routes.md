@@ -1,6 +1,6 @@
 # URL routes
 
-Generated with npm run build. A dash means the whole repo. Special routes and links declared in page metadata also work.
+Generated with bun run build. A dash means the whole repo. Special routes and links declared in page metadata also work.
 
 Host | Path | Collection / fixed key
 --- | --- | ---

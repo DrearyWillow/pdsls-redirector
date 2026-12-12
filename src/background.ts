@@ -1,48 +1,21 @@
-import { api, firefox, load, applyShortcuts } from './browser.ts'
+import { api, firefox, load } from './browser.ts'
 import { declarations } from './page.ts'
 import { planAction, type Action } from './plan.ts'
 
 type Tab = chrome.tabs.Tab
 type Click = chrome.contextMenus.OnClickData & { bookmarkId?: string }
 async function configure() {
-  const s = await load()
   const contexts: chrome.contextMenus.ContextType[] = ['page', 'link', 'selection']
   if (firefox) contexts.push('bookmark' as chrome.contextMenus.ContextType)
   await api.contextMenus.removeAll()
   const menu = (id: string, title: string) => api.contextMenus.create({ id, title, contexts })
   menu('PDSls', 'Open with PDSls Redirector')
-  if (s.copyUriEnabled) menu('copyATUri', 'Copy AT URI')
-  if (s.jetstreamEnabled) menu('Jetstream', 'Open Jetstream')
-  await applyShortcuts(s)
+  menu('copyATUri', 'Copy AT URI')
+  api.contextMenus.create({ id: 'settings', title: 'Settings', contexts: ['action'] })
 }
-let updates = Promise.resolve()
-function refresh() {
-  updates = updates.then(configure).catch(() => report(undefined, 'Check shortcut settings'))
-}
-api.runtime.onInstalled.addListener(refresh)
-api.runtime.onStartup.addListener(refresh)
-api.storage.onChanged.addListener((_, area) => {
-  if (area === 'sync') refresh()
-})
-if (firefox) refresh()
+api.runtime.onInstalled.addListener(configure)
+if (firefox) api.runtime.onStartup.addListener(configure)
 
-let copying = Promise.resolve()
-async function write(text: string) {
-  if (firefox) return navigator.clipboard.writeText(text)
-  const url = api.runtime.getURL('clipboard.html')
-  if (!(await chrome.runtime.getContexts({ documentUrls: [url] })).length) {
-    await chrome.offscreen.createDocument({
-      url,
-      reasons: [chrome.offscreen.Reason.CLIPBOARD],
-      justification: 'Copy the requested AT URI',
-    })
-  }
-  try {
-    if ((await api.runtime.sendMessage({ copy: text })) !== true) throw Error('Clipboard unavailable')
-  } finally {
-    await chrome.offscreen.closeDocument()
-  }
-}
 function report(tabId: number | undefined, title: string) {
   return Promise.allSettled([
     api.action.setBadgeText({ tabId, text: title ? '!' : '' }),
@@ -73,8 +46,7 @@ async function run(action: Action, tab?: Tab, info?: Click) {
     const effect = await planAction({ input, tags, publications, action, options: s })
     if (effect.kind === 'none') return report(tabId, effect.reason)
     if (effect.kind === 'copy') {
-      copying = copying.catch(() => {}).then(() => write(effect.text))
-      await copying
+      await navigator.clipboard.writeText(effect.text)
     } else if (s.openInNewTab || tabId === undefined || info?.bookmarkId) {
       await api.tabs.create({ url: effect.url })
     } else {
@@ -91,9 +63,9 @@ api.action.onClicked.addListener((tab) => run('open', tab))
 const actions = new Map<string, Action>([
   ['PDSls', 'open'],
   ['copyATUri', 'copy'],
-  ['Jetstream', 'stream'],
 ])
 api.contextMenus.onClicked.addListener((info, tab) => {
+  if (info.menuItemId === 'settings') return api.runtime.openOptionsPage()
   const action = actions.get(String(info.menuItemId))
   if (action) return run(action, tab, info)
 })

@@ -7,21 +7,23 @@ Click the toolbar button to inspect an AT Protocol page in PDSls. Click it on a 
 - **Chrome or Chromium** — Enable Developer mode on `chrome://extensions`, choose **Load unpacked** and select `dist/chrome/`.
 - **Firefox** — Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select `dist/firefox/manifest.json`. A temporary installation ends on restart. Use a separate profile if you already have the original extension installed.
 
-The builds target Chromium 126+ and Firefox 140+. Both use Manifest V3. The ZIPs are unsigned distribution inputs. The Firefox manifest keeps `pdsls@dreary.dev`. Chrome uses the existing listing's signing identity when distributed through that listing. A local unpacked copy can have a different ID. Both builds read the original sync storage keys when available.
+The builds target Chromium 157+ and Firefox 140+. Both use Manifest V3. The ZIPs are unsigned distribution inputs. The Firefox manifest keeps `pdsls@dreary.dev`. Chrome uses the existing listing's signing identity when distributed through that listing. A local unpacked copy can have a different ID. Both builds reuse saved tab and viewer preferences and migrate the original JSON preferences.
 
 ## Controls
 
 | Action | Default |
 | --- | --- |
 | Open | Toolbar, context menu, Ctrl+Shift+1 |
-| Copy AT URI | Enable in settings for the context menu and Ctrl+Shift+2 |
-| Jetstream | Enable in settings for the context menu |
-| Reverse Bluesky links | Bluesky by default, with Deer and Parfait available |
-| Unknown link | Open the PDSls homepage without the original URL |
+| Copy AT URI | Context menu, Ctrl+Shift+2 |
+| Settings | Right-click the toolbar icon and choose **Settings** |
 
-Chrome shortcuts can be changed at `chrome://extensions/shortcuts`. Firefox shortcuts can be edited in settings. Some key combinations may already be in use. Open uses a new tab by default. Same-tab navigation targets the tab that initiated the action and stops if the page changes. Bookmark actions always open a new tab.
+Firefox also offers preferences in `about:addons` under Extensions → PDSls Redirector → ⋯. For keyboard shortcuts, use [Manage Extension Shortcuts](https://support.mozilla.org/en-US/kb/manage-extension-shortcuts-firefox) in Firefox or `chrome://extensions/shortcuts` in Chrome. Browser shortcuts take precedence over suggested keys.
 
-**Always open raw data** takes precedence over thread JSON. API preferences only affect Open. Copy resolves handles to verified DIDs and never substitutes a homepage, server or blob URL. A toolbar **!** means the action could not complete. Hover over it for the reason.
+- **Open in a new tab** is on by default. Same-tab navigation stops if the initiating page changes. Firefox bookmark actions always open a new tab.
+- **Bluesky viewer** selects Bluesky, Deer or Parfait for reverse links.
+- **Open JSON** defaults to records with no matching viewer. Choose **From PDSls** to open JSON from any PDSls record or **Always** to go straight to the PDS API from either direction. Individual blobs open as files.
+
+Copy resolves handles to verified DIDs. Unsupported web links open the PDSls homepage without forwarding the URL. Copy never substitutes a homepage, server or blob URL. A toolbar **!** means the action could not complete. Hover over it for the reason.
 
 ## What works without a site rule
 
@@ -35,26 +37,34 @@ Chrome shortcuts can be changed at `chrome://extensions/shortcuts`. Firefox shor
 
 Only user actions trigger page inspection or lookups. The extension reads the top frame through activeTab and scripting. Links, selections and bookmarks never use the referring page's tags. There are no persistent content scripts, analytics or hosted backend.
 
-Opening a direct route usually needs no extension fetch. PDSls receives the target, including the handle if one was supplied. Copy, stream filters and API links can require Bluesky handle resolution, a PLC or did:web document and the account's PDS. Identity responses are cached in memory for one minute. The extension omits credentials and rejects redirects for its fetches. External tabs use normal browser navigation.
+Opening a direct route usually needs no extension fetch. PDSls receives the target, including the handle if one was supplied. Copy and JSON links can require Bluesky handle resolution, a PLC or did:web document and the account's PDS. Identity responses are cached in memory for one minute. The extension omits credentials and rejects redirects for its fetches. External tabs use normal browser navigation.
 
-The manifest requests access to the public Bluesky API, PLC directory and Bluesky-hosted PDSs. If a custom server or article site disallows cross-origin reads, use **Site access** in settings to grant or revoke access to its HTTPS hostname. The broad optional permission allows requesting individual hosts. Clipboard access supports explicit Copy. Chrome uses an offscreen document for this. Firefox requests bookmarks for its bookmark menu.
+There are no required or optional host permissions. Public lookups use normal CORS rules. Servers that block cross-origin reads can prevent identity resolution, record lookups or article verification. The extension will stop if a required check fails.
 
-Forwarding unknown hostnames as possible servers defaults to off for fresh installs. Review that option after an upgrade if you had enabled it previously. Raw URLs and query strings are never sent to a generic link resolver.
+| Permission | Purpose |
+| --- | --- |
+| `activeTab`, `scripting` | Read the invoked tab URL and check page metadata on demand |
+| `contextMenus` | Offer Open, Copy AT URI and toolbar Settings |
+| `storage` | Sync the three settings |
+| `clipboardWrite` | Copy after asynchronous resolution, using [direct worker writes in Chrome 157+](https://developer.chrome.com/docs/extensions/reference/api/offscreen) |
+| `bookmarks` (Firefox) | [Show actions on bookmarks](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/menus/ContextType) and read the selected bookmark URL |
+
+Firefox also declares browsing activity and website content under its [data consent system](https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/) because a lookup can transmit identifiers from URLs, selections and page metadata.
 
 ## Develop
 
-Use Node.js 24 or newer, npm and the system `zip` command for packaging.
+Use Bun 1.2.18 or newer and the system `zip` command for packaging.
 
 ```sh
-npm ci
-npm test
-npm run package
+bun install --frozen-lockfile
+bun run test
+bun run package
 ```
 
-- `npm run build` checks types and builds both directories and the catalog from one source tree.
-- `npm test` builds and runs the offline suite. It exercises packaged background scripts with simulated browser APIs. The 166 migrated Firefox examples use mocked identities and records. Expectations now preserve handles for ordinary opens, preserve blob CIDs, fix double AT prefixes and Ruthub entry keys, and explicitly enable PDS fallback for the two server examples. The old OAuth query is redacted.
-- `npm run live` separately checks the public bsky.app handle, DID document and PDS response. It requires network access.
-- `npm run package` runs the offline checks and creates versioned ZIPs with manifests at the archive root.
+- `bun run build` checks types and builds both directories and the catalog.
+- `bun run test` checks types and runs the offline suite, including both packaged backgrounds with simulated browser APIs and 166 migrated Firefox cases with mocked identities and records.
+- `bun run live` separately checks the public bsky.app handle, DID document and PDS response and prints CORS headers.
+- `bun run package` runs the offline checks and creates versioned ZIPs with manifests at the archive root.
 
 ### Add a route
 

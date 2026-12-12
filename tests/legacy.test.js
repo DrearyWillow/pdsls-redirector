@@ -1,4 +1,4 @@
-import { test } from 'node:test'
+import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { planAction } from '../src/plan.ts'
 import { alice, bob, fixture } from './network.js'

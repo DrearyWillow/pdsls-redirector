@@ -14,14 +14,6 @@
         <h2>Navigation</h2>
         <label><input type="checkbox" name="openInNewTab" />Open in a new tab</label>
         <label
-          ><input type="checkbox" name="alwaysOpen" />Open the PDSls homepage for unsupported
-          links</label
-        >
-        <label
-          ><input type="checkbox" name="pdsFallback" />Send unrecognized hostnames to PDSls as possible
-          servers</label
-        >
-        <label
           >Bluesky viewer
           <select name="viewer">
             <option>bsky.app</option>
@@ -29,52 +21,24 @@
             <option>parfait.social</option>
           </select></label
         >
-      </section>
-      <section>
-        <h2>API links</h2>
-        <label><input type="checkbox" name="pdslsOpensApi" />Open raw data from PDSls pages</label>
-        <label><input type="checkbox" name="alwaysApi" />Always open raw data</label>
-        <label><input type="checkbox" name="getPostThread" />Open Bluesky posts as thread JSON</label>
-        <div class="counts">
-          <label
-            >Reply depth <input type="number" min="0" max="1000" required name="replyCount"
-          /></label>
-          <label
-            >Parent height <input type="number" min="0" max="1000" required name="parentCount"
-          /></label>
-        </div>
-      </section>
-      <section>
-        <h2>Context menu and shortcuts</h2>
-        <label><input type="checkbox" name="copyUriEnabled" />Enable Copy AT URI and its shortcut</label>
-        <label><input type="checkbox" name="jetstreamEnabled" />Show Open Jetstream</label>
-        <div id="bindings">
-          <label>Open <input type="text" name="keybinding" /></label>
-          <label>Copy <input type="text" name="copyUriKeybind" /></label>
-        </div>
-        <p id="chrome" hidden>Change shortcuts at <code>chrome://extensions/shortcuts</code>.</p>
+        <label
+          >Open JSON
+          <select name="json">
+            <option value="fallback">When no viewer is available</option>
+            <option value="pdsls">From PDSls</option>
+            <option value="always">Always</option>
+          </select>
+        </label>
       </section>
       <footer>
         <button type="submit">Save settings</button
         ><button type="button" id="reset">Restore defaults</button><output role="status"></output>
       </footer>
     </form>
-    <section>
-      <h2>Site access</h2>
-      <p>
-        When you invoke the extension, it reads the selected link, text, bookmark or page metadata.
-        Handle and record lookups may contact Bluesky, the PLC directory, personal data servers and
-        article sites.
-      </p>
-      <p>If a lookup fails because a site blocks cross-origin requests, grant access to that host.</p>
-      <form id="hosts">
-        <input type="text" required aria-label="Hostname" placeholder="pds.example.com" /><button>
-          Allow host
-        </button>
-      </form>
-      <ul></ul>
-      <output id="access" role="status"></output>
-    </section>
+    <p id="firefox" hidden>
+      Change shortcuts in <code>about:addons</code> → Extensions → ⚙ → Manage Extension Shortcuts.
+    </p>
+    <p id="chrome" hidden>Change shortcuts at <code>chrome://extensions/shortcuts</code>.</p>
   </main>
   <script src="options.js"></script>
 </html>

@@ -1,4 +1,5 @@
-import test from 'node:test'
+import '../build.js'
+import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
@@ -18,13 +19,12 @@ function boot(browser) {
   const effects = [],
     injections = [],
     menus = [],
-    titles = [],
-    shortcuts = []
-  const data = { copyUriEnabled: true, jetstreamEnabled: true }
+    titles = []
+  const data = {}
   const api = {
     action: { onClicked: event(), setTitle: (x) => titles.push(x.title), setBadgeText() {} },
     bookmarks: { get: async () => [{ url }] },
-    commands: { onCommand: event(), update: (x) => shortcuts.push(x) },
+    commands: { onCommand: event() },
     contextMenus: {
       onClicked: event(),
       removeAll() {
@@ -35,14 +35,8 @@ function boot(browser) {
     runtime: {
       onInstalled: event(),
       onStartup: event(),
-      getURL: (path) => 'chrome-extension://test/' + path,
-      getContexts: async () => [],
-      sendMessage: async (m) => {
-        effects.push(m.copy)
-        return true
-      },
+      openOptionsPage: () => effects.push('settings'),
     },
-    offscreen: { Reason: { CLIPBOARD: 1 }, createDocument() {}, closeDocument() {} },
     tabs: {
       query: async () => [page],
       create: (x) => effects.push(x.url),
@@ -74,11 +68,26 @@ function boot(browser) {
   vm.runInNewContext(readFileSync('dist/' + browser + '/background.js', 'utf8'), context)
   const click = (menuItemId, params = { linkUrl: url }) =>
     api.contextMenus.onClicked.fire({ menuItemId, pageUrl: 'https://example.org', ...params }, page)
-  return { api, effects, injections, menus, shortcuts, titles, data, click }
+  return { api, effects, injections, menus, titles, data, click }
 }
 for (const browser of ['chrome', 'firefox']) {
+  test(browser + ' only requests permissions used by the available actions', () => {
+    const manifest = JSON.parse(readFileSync('dist/' + browser + '/manifest.json', 'utf8'))
+    assert.equal(manifest.manifest_version, 3)
+    assert.equal(manifest.host_permissions, undefined)
+    assert.equal(manifest.optional_host_permissions, undefined)
+    assert.deepEqual(manifest.permissions, [
+      'activeTab',
+      'scripting',
+      'contextMenus',
+      'storage',
+      'clipboardWrite',
+      ...(browser === 'firefox' ? ['bookmarks'] : []),
+    ])
+    assert.equal(manifest.options_ui.page, 'options.html')
+  })
   test(browser + ' packaged actions dispatch once and ignore referring metadata', async () => {
-    const { api, click, effects, injections, menus, data, shortcuts } = boot(browser)
+    const { api, click, effects, injections, menus } = boot(browser)
     api.runtime.onInstalled.fire()
     await tick()
     assert.equal(menus.length, 3)
@@ -87,23 +96,16 @@ for (const browser of ['chrome', 'firefox']) {
     assert.deepEqual(effects.splice(0), ['https://pdsls.dev/' + ref])
     await click('copyATUri')
     assert.deepEqual(effects.splice(0), [ref])
-    await click('Jetstream')
-    assert.equal(effects.length, 1)
-    assert.match(effects.pop(), /streams\?type=jetstream/)
+    assert.equal(menus[2].contexts[0], 'action')
+    await click('settings')
+    assert.deepEqual(effects.splice(0), ['settings'])
     await click('copyATUri', { selectionText: ' at://' + bob + ' ', linkUrl: url })
     assert.deepEqual(effects.splice(0), ['at://' + bob])
     if (browser === 'firefox') {
-      assert.ok(shortcuts.some((x) => x.shortcut === 'Ctrl+Shift+2'))
       await click('copyATUri', { bookmarkId: 'abc' })
       assert.deepEqual(effects.splice(0), [ref])
     }
     assert.deepEqual(injections, [])
-    data.copyUriEnabled = data.jetstreamEnabled = false
-    api.storage.onChanged.fire({}, 'sync')
-    await tick()
-    assert.equal(menus.length, 1)
-    await api.commands.onCommand.fire('at-uri-copy', page)
-    await click('copyATUri')
     await click('Jetstream')
     assert.deepEqual(effects, [])
     await click('PDSls')

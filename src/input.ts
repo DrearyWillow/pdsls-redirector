@@ -1,5 +1,5 @@
 import { at, blob, parseAt, Problem, uri, validHost, type At, type Target } from './target.ts'
-import { bluesky, match, post, feed, list, pack, routes } from './routes.ts'
+import { bluesky, match, post, feed, list, pack } from './routes.ts'
 import { Missing, type Lookup } from './network.ts'
 import { project } from './tangled.ts'
 
@@ -241,7 +241,17 @@ export async function identify(
     }
     if ((host === 'tangled.org' || host === 'tangled.sh') && b) target = await project(host, p, net)
   }
-  if (!target && allowServer && !routes.has(host) && !specialHosts.includes(host) && validHost(host))
+  if (
+    !target &&
+    allowServer &&
+    u.protocol === 'https:' &&
+    u.pathname === '/' &&
+    !u.port &&
+    !u.search &&
+    !u.hash &&
+    (host.startsWith('pds.') || host.endsWith('.host.bsky.network')) &&
+    validHost(host)
+  )
     target = { kind: 'server', host }
   return { target, reverse: false }
 }

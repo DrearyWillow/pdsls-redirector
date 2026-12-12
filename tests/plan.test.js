@@ -1,4 +1,4 @@
-import test from 'node:test'
+import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { planAction } from '../src/plan.ts'
 import { routes, post } from '../src/routes.ts'
@@ -7,7 +7,7 @@ import { declarations } from '../src/page.ts'
 import { alice, bob, base, fixture } from './network.js'
 const home = 'https://pdsls.dev',
   ref = 'at://' + alice + '/' + post + '/test'
-const options = { copyUriEnabled: true, jetstreamEnabled: true, alwaysOpen: false }
+const options = {}
 const bsky = 'https://bsky.app/profile/' + alice + '/post/test'
 const nav = (url) => ({ kind: 'navigate', url })
 async function offline(input, config = {}) {
@@ -38,8 +38,8 @@ for (const [host, rules] of routes)
               ? 'https://' + host + '/invalid'
               : url + '/unrecognized/extra/further',
           )
-        ).kind,
-        'none',
+        ).url,
+        home,
       )
     })
   }
@@ -108,19 +108,16 @@ test('invalid or ambiguous inputs never copy or guess', async () => {
   }
   assert.equal((await offline('https://example.org/', { tags: [ref, 'at://' + bob] })).kind, 'none')
   assert.deepEqual(await offline('https://example.org/', { tags: [ref, ref] }), nav(home + '/' + ref))
-  assert.deepEqual(
-    await offline('https://example.org/?secret=abc', { options: { pdsFallback: true } }),
-    nav(home + '/example.org'),
-  )
-  assert.equal(
-    (
-      await offline('https://example.org/', {
-        options: { ...options, pdsFallback: true },
-        action: 'copy',
-      })
-    ).kind,
-    'none',
-  )
+  for (const input of [
+    'https://example.org/',
+    'https://pds.example.org/path',
+    'https://pds.example.org/?secret=abc',
+    'https://pds.example.org/#article',
+  ]) {
+    assert.deepEqual(await offline(input), nav(home))
+  }
+  assert.deepEqual(await offline('https://pds.example.org/'), nav(home + '/pds.example.org'))
+  assert.equal((await offline('https://pds.example.org/', { action: 'copy' })).kind, 'none')
 })
 test('current page declarations ignore stale canonical paths and non-AT links', () => {
   const tags = ['https://example.org', ref].map((v) => ({
@@ -137,26 +134,17 @@ test('current page declarations ignore stale canonical paths and non-AT links', 
     delete globalThis.location
   }
 })
-test('settings, thread JSON and Jetstream are independent', async () => {
-  const s = settings({ ...options, getPostThread: true, replyCount: '12', parentCount: -1 })
-  assert.deepEqual(
-    await offline(bsky, { options: s }),
-    nav(
-      'https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=' +
-        ref +
-        '&depth=12&parentHeight=0',
-    ),
-  )
-  assert.deepEqual(await offline(bsky, { options: { ...s, alwaysApi: true }, action: 'copy' }), {
+test('JSON preferences migrate and never affect Copy', async () => {
+  assert.equal(settings({ alwaysApi: true }).json, 'always')
+  assert.equal(settings({ pdslsOpensApi: true }).json, 'pdsls')
+  assert.equal(settings({ json: 'fallback', alwaysApi: true }).json, 'fallback')
+  assert.deepEqual(await offline(bsky, { options: { json: 'pdsls' } }), nav(home + '/' + ref))
+  assert.deepEqual(await offline(bsky, { options: { json: 'always' }, action: 'copy' }), {
     kind: 'copy',
     text: ref,
   })
   assert.deepEqual(
-    await offline(bsky, { options: s, action: 'stream' }),
-    nav(home + '/streams?type=jetstream&dids=' + encodeURIComponent(alice) + '&collections=' + post),
-  )
-  assert.deepEqual(
-    await planAction({ input: bsky, options: { alwaysApi: true } }, fixture().request),
+    await planAction({ input: bsky, options: { json: 'always' } }, fixture().request),
     nav(base + '/xrpc/com.atproto.repo.getRecord?repo=' + alice + '&collection=' + post + '&rkey=test'),
   )
   assert.deepEqual(
@@ -180,7 +168,7 @@ test('verify handles and reject mismatched or non-HTTPS servers', async () => {
     'https://host.test/path',
   ]) {
     const res = await planAction(
-      { input, options: { alwaysApi: true } },
+      { input, options: { json: 'always' } },
       fixture({ handles, origins: { [alice]: origin } }).request,
     )
     assert.equal(res.kind, 'none')

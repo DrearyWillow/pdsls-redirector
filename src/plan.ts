@@ -1,12 +1,11 @@
 import { https, Problem, record, uri, type Target } from './target.ts'
 import { publication } from './standard.ts'
 import { identify } from './input.ts'
-import { post } from './routes.ts'
-import { lookups, publicApi, rpc } from './network.ts'
+import { lookups, rpc } from './network.ts'
 import { viewer } from './viewer.ts'
 import { settings, type Settings } from './settings.ts'
 
-export type Action = 'open' | 'copy' | 'stream'
+export type Action = 'open' | 'copy'
 export type Effect =
   | { kind: 'navigate'; url: string }
   | { kind: 'copy'; text: string }
@@ -36,16 +35,9 @@ export async function planAction(
   request: typeof fetch = fetch,
 ): Promise<Effect> {
   const s = settings(options)
-  if ((action === 'copy' && !s.copyUriEnabled) || (action === 'stream' && !s.jetstreamEnabled))
-    return none('Disabled')
   try {
     const net = lookups(request)
-    const result = await identify(
-      input,
-      tags,
-      net,
-      action === 'open' && s.pdsFallback && !publications.length,
-    )
+    const result = await identify(input, tags, net, !publications.length)
     const { reverse } = result
     let t = result.target
     if (!t && !reverse && publications.length) {
@@ -60,39 +52,20 @@ export async function planAction(
         return none('Unverified publication')
       t = pub
     }
-    if (!t)
-      return action === 'open' && s.alwaysOpen && !reverse ? navigate(home) : none('No matching AT URI')
-    const api = s.alwaysApi || (reverse && s.pdslsOpensApi)
+    if (!t) return action === 'open' && !reverse ? navigate(home) : none('No matching AT URI')
+    const api = s.json === 'always' || (reverse && s.json === 'pdsls')
     if (t.kind === 'server') {
       if (action !== 'open') return none('Server has no AT URI')
       return navigate(api ? rpc('https://' + t.host, t) : reverse ? 'https://' + t.host : inspect(t))
     }
-    const thread = !reverse && s.getPostThread && t.kind === 'record' && t.collection === post
-    if (action === 'open' && !api && !reverse && !thread) return navigate(inspect(t))
+    if (action === 'open' && !api && !reverse) return navigate(inspect(t))
     const actor = await net.resolve(t.actor)
     const ref = { ...t, actor }
     if (action === 'copy')
       return ref.kind === 'blob' ? none('Blob has no AT URI') : { kind: 'copy', text: uri(ref) }
-    if (action === 'stream') {
-      const query = new URLSearchParams({ type: 'jetstream', dids: actor })
-      if (ref.kind !== 'blob' && ref.collection) query.set('collections', ref.collection)
-      return navigate(home + '/streams?' + query)
-    }
-    if (!api && ref.kind !== 'blob') {
-      if (thread)
-        return navigate(
-          publicApi +
-            'app.bsky.feed.getPostThread?uri=' +
-            uri(ref) +
-            '&depth=' +
-            s.replyCount +
-            '&parentHeight=' +
-            s.parentCount,
-        )
-      if (reverse) {
-        const dest = await viewer(ref, s.viewer, net, request)
-        if (dest) return navigate(dest)
-      }
+    if (!api && reverse && ref.kind !== 'blob') {
+      const dest = await viewer(ref, s.viewer, net, request)
+      if (dest) return navigate(dest)
     }
     return navigate(rpc(await net.endpoint(actor), ref))
   } catch (error) {

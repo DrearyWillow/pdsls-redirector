@@ -194,10 +194,7 @@
   },
   {
     "url": "https://useouranos.app/dashboard/user/bitchy.mom/post/3lcbdn5fegs2n",
-    "settings": {
-      "getPostThread": true
-    },
-    "output": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at://did:web:witchy.mom/app.bsky.feed.post/3lcbdn5fegs2n&depth=0&parentHeight=0"
+    "output": "https://pdsls.dev/at://bitchy.mom/app.bsky.feed.post/3lcbdn5fegs2n"
   },
   {
     "url": "https://pastesphere.link/user/dreary.dev/snippet/3liv2xijzm22b",
@@ -205,17 +202,11 @@
   },
   {
     "url": "https://hollowfoot.us-west.host.bsky.network/",
-    "output": "https://pdsls.dev/hollowfoot.us-west.host.bsky.network",
-    "settings": {
-      "pdsFallback": true
-    }
+    "output": "https://pdsls.dev/hollowfoot.us-west.host.bsky.network"
   },
   {
     "url": "https://pds.dev.retr0.id/",
-    "output": "https://pdsls.dev/pds.dev.retr0.id",
-    "settings": {
-      "pdsFallback": true
-    }
+    "output": "https://pdsls.dev/pds.dev.retr0.id"
   },
   {
     "url": "https://pdsls.dev/at://did:plc:ia76kvnndjutgedggx2ibrem",
